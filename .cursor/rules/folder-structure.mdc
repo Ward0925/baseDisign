@@ -1,0 +1,17 @@
+---
+description: 資料夾主單位與 shareLogic 共用規則
+alwaysApply: true
+---
+
+# 資料夾結構
+
+調整或新增程式前先讀 `docs/07-conventions.md`。
+
+- 資料夾是主單位，例如一個頁面、一個 feature、一個 API module
+- 同一層有兩個以上檔案共用的邏輯，放到該層的 `shareLogic/`
+- `shareLogic` 只放共用內容，不放頁面主檔
+- 子資料夾可以有自己的 `shareLogic/`，只服務該層
+- 只有上層多個資料夾都要用時，才提升到上層 `shareLogic/`
+- 前端頁面放在 `apps/web/src/pages/<page>/`
+- UI 模組依類別放在 `apps/web/src/components/ui/<類別>/`，外部統一從 `@/components/ui` 引用
+- 不要把共用 hook、工具函式散落在主檔旁邊

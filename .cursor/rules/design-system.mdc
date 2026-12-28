@@ -1,0 +1,60 @@
+---
+description: 前端模板、模組與畫面一致性
+globs: apps/web/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# 設計系統
+
+改 `apps/web` 畫面前先讀 `docs/10-design-system.md`。
+
+- 新頁面必須包在 `AppShell`，並使用 `PageHeader`
+- 可見操作優先用 `GlassCard`、`GlassButton`、`TextField`、`GlassToggleGroup`
+- 表單使用 `TextField`、`NumberField`、`SelectField`、`TextAreaField`、`SearchField`；新增區塊使用 `FormSection`，包含 title、各式元件與 footer
+- `NumberField` 可輸入任意數字，不必是 8 的倍數
+- 新增區塊欄位依 `--form-columns` 排列，預設一列 2 個，每列欄位數可直接輸入正整數，超過或畫面變窄時自動換列；備註與查詢預設佔滿一列；可在設計規範的表單頁調整每列欄位數
+- 日期與時間使用 `DateField`、`TimeField`、`DateTimeField`，一律以台北時間為準；日期 `YYYY-MM-DD`，時間 `HH:mm:ss`，日期時間 `YYYY-MM-DD HH:mm:ss`；可切換西元 / 民國；可選單值或區間；區間以 `~` 連接；欄位可直接鍵入；點擊欄位即打開選擇器；未指定值時單值預設當天、區間預設當月；區間欄位點擊開始日期會選取開始日期，點擊結束日期會選取結束日期，點擊輸入框其餘位置時游標在最後；選擇器中文化，星期一為起始日，左側快速選擇為前兩個月、上月、本月、上週、本週、今天，寬度依文字決定；選擇器寬度依內容決定，不跟著欄位拉滿；點擊年份可選年份，點擊月份可選月份
+- 資料表格使用 `GlassTable`；必須有 header 與 footer；header 左側為 title，可加自定義元件；header 右側為查詢框與複製、CSV、Excel 圖示；footer 左側為資料筆數，並提供頁碼切換與顯示筆數。內部使用 TanStack Table、TanStack Virtual 與 shadcn `table.tsx`，頁面不要直接使用 `table.tsx`。表格排版走 `--table-*` 權杖，在表格規範頁調適，可輸入任意非負整數
+- 下拉可設 `searchable` 查詢、`multiple` 複選；選項間距走 `--select-option-gap`，預設 0；選項高度 `--select-option-height` 預設 40、選項內選中色塊高度 `--select-option-selected-height` 預設 32、左右內距 `--select-option-px` 預設 16、圓角 `--select-option-radius` 預設 24、圖示間距 `--select-option-icon-gap` 預設 0、圖示尺寸 `--select-option-icon-size` 預設 16；複選後欄位內已選色塊高度 `--select-chip-height` 預設 32，在設計規範的表單頁調適；查詢框 `submitLabel` 可改送出按鈕名稱，`submit={false}` 時不顯示送出按鈕
+- 總覽指標使用 `StatCard`：有 `hint` 時標籤與說明在左、數值在右並垂直置中；未提供 `hint` 時標籤在上、數值在下；可套用 `tone`，卡片保持色玻璃
+- 統計小卡用 `StatCardGrid` 排列，每列張數走 `--stat-card-columns`，超過或畫面變窄時自動換列
+- 統計小卡內距走 `--stat-card-padding`，預設 16，只允許 8、16、24、32、40，在設計規範的卡片頁調整
+- 文字按鈕使用 `GlassButton variant="capsule"`
+- 按鈕內文字不換行
+- 可選取按鈕使用 `GlassButton selected`，選中後仍保持色玻璃，底色改用 `--*-glass-selected`，文字維持語意色，外框維持玻璃高光；深色主題的選中玻璃更濃，降低透明度；多選時各自切換，全選與取消由頁面狀態控制
+- 按鈕配色使用 `GlassButton tone`，文字與玻璃底走對應語意權杖
+- 執行中的圖示使用旋轉效果
+- 選中按鈕不要實心填充，也不要改用 `--*-foreground` 文字
+- 間距、尺寸、圓角、字級、模糊只用 8 的倍數
+- 圓角跟著區塊短邊與面積比例縮放；膠囊與圖示按鈕圓角為短邊一半
+- 區塊圓角、輸入圓角與圓角上限在設計規範的圓角頁調整，只允許 8、16、24、32、40
+- 只提供淺色與深色；玻璃保持可透視的色玻璃
+- 深色主題的殼層、卡片與氣泡使用 `GlassSurface panel`，玻璃較濃，降低區塊背景透明度
+- 整體使用乾淨的莫蘭迪低彩度；淺色玻璃用霧白冷灰，深色玻璃用深藍灰
+- 操作語意用 `--create`、`--edit`、`--update`、`--delete`、`--query`、`--filter`
+- 回饋狀態用 `--info`、`--warning`、`--error`、`--success`、`--failure`
+- 流程狀態用 `--running`、`--pending`、`--active`、`--disabled`、`--draft`、`--cancelled`
+- 會打 API 的畫面必須處理載入、空白、失敗
+- 頁面內的橫幅提示使用 `StatusBanner`：寬度滿版，標題與內文可自訂；提示、警告、錯誤、成功、失敗、執行中、待處理、啟用、停用、草稿、取消都使用對應 `tone`
+- 載入中使用 `LoadingState`：說明旁有旋轉圖示，骨架使用掃光動畫
+- 導航資料只改 `features/nav/shareLogic/menu.ts`；首頁永遠第一個，結構可為分類、子分類、頁面的任意組合
+- 目前頁面只用 `--nav-active` 底色標示，不要加外框
+- 收窄與橫向導航用 `NavFlyout` 氣泡列表，滑鼠經過時跳出子選單或頁面；失焦後立即消失，不做淡出
+- 展開側欄的分類開關使用高度過渡動畫
+- 點擊 Logo 切換導航時只更換殼層，目前頁面內容保持原狀
+- 全頁使用 `ScrollArea` 捲動，Y 軸貼齊窗口右緣；內容區不自備 X / Y 捲軸，並保持區塊內左右滿版
+- 內容區用滾輪與捲軸捲動，不要用滑鼠拖曳捲動，才能選取文字
+- 導航可捲動但隱藏捲軸；拖曳捲動可從元件上開始
+- Header 使用「主題」按鈕開啟右側 `GlassDrawer`；抽屜內只切換淺色 / 深色與背景
+- 配色、按鈕色、玻璃透明度、導航聚焦色、捲軸色、間距、字級與圓角，直接在對應的設計規範頁調整
+- 設計規範頁的預覽內容全部放在預覽呈現；標題右側「調適」按鈕開啟由右向左、無遮罩、點擊外部不收合且推擠內容的 `GlassDrawer`
+- 預覽內相關內容以卡片區塊包裹，同一組欄位或元件放在同一張卡片，避免欄位直接鋪滿預覽區
+- 每個調適項目在同一列顯示名稱、輸入框與還原該筆參數的圖示；抽屜最下方是該模組的元件參數，可複製並使用 `ScrollArea` Y 捲軸
+- 按鈕尺寸使用 `GlassButton size="sm" | "md" | "lg"`，預設 `md`
+- 主題抽屜不使用遮罩；點擊抽屜區塊以外不會收合
+- 抽屜使用 `GlassDrawer`，`side` 可為 `left` / `right` / `top` / `bottom`，預設 `right`；左側貼齊內容區塊且上緣從 Header 下方開始；上方在 Header 下方展開收合且寬度同內容區塊；下方寬度同內容區塊；外圈 16、圓角 24；各方向玻璃透明度與遮罩以由右向左為準；內距走 `--drawer-padding`，預設 16，只允許 8、16、24、32、40，在抽屜規範頁調整；`footer` 可自訂並固定顯示在底部，內容捲動時仍可見；`footerLeft` / `footerRight` 可分別放入靠左、靠右的元件內容；未指定左右內容時，`footerAlign` 可為 `left` / `right`，預設 `right`；`push` 可設定是否推擠頁面內容，預設 `false`；`closeOnOutside` 可設定點擊抽屜以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；多個抽屜同時展開時，最後點擊的層級較高，觸發按鈕以 `data-drawer-trigger` 對應 `triggerId`；新抽屜先對設計規範
+- 彈窗使用 `GlassDialog`，`size` 可為 `sm` / `md` / `lg` / `auto` 或自訂 px，預設 `md`；自訂 px 對齊 8 的倍數；`height` 預設 `auto`；`overlay`、`closeOnEscape`、`showClose` 預設 `true`；`closeOnOutside` 可設定點擊彈窗以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；`header` 可自訂；`footer` / `footerLeft` / `footerRight` 可自訂並固定顯示在底部；內容過長時在彈窗內 Y 軸捲動，header 與 footer 固定；`position` 為九宮格，預設 `center`；外圈 16、圓角 24；內距走 `--dialog-padding`，預設 16，只允許 8、16、24、32、40，在彈窗規範頁調整；玻璃透明度走 `--glass-opacity-dialog`；新彈窗先對設計規範
+- 不要在頁面重做導航、Header、主題切換、捲軸或另一套卡片樣式
+- 設計規範分類緊接在首頁之後；新增規範必須同步新增頁面，並呈現預覽、使用說明、引用方式、參數說明。參數說明分成使用參數與設計參數，都以 Markdown 表格呈現名稱、型別、預設與說明
+- 主題與模組預設參數集中在 `apps/web/theme-defaults.json`，不要再到各模組檔案改預設值
+- 設計規範目錄只改 `features/design-spec/shareLogic/catalog.tsx`
