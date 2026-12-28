@@ -18,6 +18,7 @@ import {
 import { createPortal } from "react-dom";
 import { Pipette } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import { GlassInput, Label } from "@/components/ui/form";
 import { placeSelectMenu } from "@/components/ui/shareLogic/select-menu";
 import { OpacitySlider } from "./opacity-slider";
@@ -488,6 +489,7 @@ export function ColorPickerEyeDropper() {
   if (!supported) return null;
 
   return (
+    <GlassTooltip content="吸取畫面色彩">
     <GlassButton
       size="sm"
       aria-label="吸取畫面色彩"
@@ -506,6 +508,7 @@ export function ColorPickerEyeDropper() {
     >
       <Pipette className="size-4" />
     </GlassButton>
+    </GlassTooltip>
   );
 }
 

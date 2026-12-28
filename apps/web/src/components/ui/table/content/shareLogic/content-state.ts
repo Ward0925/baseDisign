@@ -13,4 +13,5 @@ export type TableContentState<T extends object> = {
   showActions: boolean;
   editable: boolean;
   batchEditable: boolean;
+  wrap: boolean;
 };

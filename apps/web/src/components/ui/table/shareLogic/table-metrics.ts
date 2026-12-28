@@ -9,7 +9,7 @@ export function positiveInteger(value: number | undefined, fallback: number): nu
 }
 
 export function useTableMetrics(viewportRowCount?: number) {
-  const cardPadding = useCssPx("--table-card-padding", 24);
+  const cardPadding = useCssPx("--table-card-padding-px", 24);
   const radius = useCssPx("--table-radius", 24);
   const rowHeight = useCssPx("--table-row-height", 40);
   const headerGap = useCssPx("--table-header-gap", 4);

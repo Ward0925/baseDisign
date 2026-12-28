@@ -18,7 +18,7 @@ alwaysApply: false
 - 下拉可設 `searchable` 查詢、`multiple` 複選；選項間距走 `--select-option-gap`，預設 0；選項高度 `--select-option-height` 預設 40、選項內選中色塊高度 `--select-option-selected-height` 預設 32、左右內距 `--select-option-px` 預設 16、圓角 `--select-option-radius` 預設 24、圖示間距 `--select-option-icon-gap` 預設 0、圖示尺寸 `--select-option-icon-size` 預設 16；複選後欄位內已選色塊高度 `--select-chip-height` 預設 32，在設計規範的表單頁調適；查詢框 `submitLabel` 可改送出按鈕名稱，`submit={false}` 時不顯示送出按鈕
 - 總覽指標使用 `StatCard`：有 `hint` 時標籤與說明在左、數值在右並垂直置中；未提供 `hint` 時標籤在上、數值在下；可套用 `tone`，卡片保持色玻璃
 - 統計小卡用 `StatCardGrid` 排列，每列張數走 `--stat-card-columns`，超過或畫面變窄時自動換列
-- 統計小卡內距走 `--stat-card-padding`，預設 16，只允許 8、16、24、32、40，在設計規範的卡片頁調整
+- 統計小卡上下內距走 `--stat-card-padding-py`，預設 8；左右內距走 `--stat-card-padding-px`，預設 16。兩者只允許 8、16、24、32、40，在設計規範的卡片頁調整
 - 文字按鈕使用 `GlassButton variant="capsule"`
 - 按鈕內文字不換行
 - 可選取按鈕使用 `GlassButton selected`，選中後仍保持色玻璃，底色改用 `--*-glass-selected`，文字維持語意色，外框維持玻璃高光；深色主題的選中玻璃更濃，降低透明度；多選時各自切換，全選與取消由頁面狀態控制
@@ -35,7 +35,8 @@ alwaysApply: false
 - 回饋狀態用 `--info`、`--warning`、`--error`、`--success`、`--failure`
 - 流程狀態用 `--running`、`--pending`、`--active`、`--disabled`、`--draft`、`--cancelled`
 - 會打 API 的畫面必須處理載入、空白、失敗
-- 頁面內的橫幅提示使用 `StatusBanner`：寬度滿版，標題與內文可自訂；提示、警告、錯誤、成功、失敗、執行中、待處理、啟用、停用、草稿、取消都使用對應 `tone`
+- 聚焦或滑過後的提示說明使用 `GlassTooltip`：滑鼠可移入並選取文字，淺色主題用深色提示、深色主題用淺色提示，位置依空間在上下左右調整且預設先試上下，同一時間只顯示一個提示，不要使用瀏覽器原生 `title`
+- 頁面內的橫幅提示使用 `StatusBanner`，歸在提示規範：寬度滿版，標題與內文可自訂；提示、警告、錯誤、成功、失敗、執行中、待處理、啟用、停用、草稿、取消都使用對應 `tone`，狀態色在提示頁調適
 - 載入中使用 `LoadingState`：說明旁有旋轉圖示，骨架使用掃光動畫
 - 導航資料只改 `features/nav/shareLogic/menu.ts`；首頁永遠第一個，結構可為分類、子分類、頁面的任意組合
 - 目前頁面只用 `--nav-active` 底色標示，不要加外框
@@ -52,8 +53,8 @@ alwaysApply: false
 - 每個調適項目在同一列顯示名稱、輸入框與還原該筆參數的圖示；抽屜最下方是該模組的元件參數，可複製並使用 `ScrollArea` Y 捲軸
 - 按鈕尺寸使用 `GlassButton size="sm" | "md" | "lg"`，預設 `md`
 - 主題抽屜不使用遮罩；點擊抽屜區塊以外不會收合
-- 抽屜使用 `GlassDrawer`，`side` 可為 `left` / `right` / `top` / `bottom`，預設 `right`；左側貼齊內容區塊且上緣從 Header 下方開始；上方在 Header 下方展開收合且寬度同內容區塊；下方寬度同內容區塊；外圈 16、圓角 24；各方向玻璃透明度與遮罩以由右向左為準；內距走 `--drawer-padding`，預設 16，只允許 8、16、24、32、40，在抽屜規範頁調整；`footer` 可自訂並固定顯示在底部，內容捲動時仍可見；`footerLeft` / `footerRight` 可分別放入靠左、靠右的元件內容；未指定左右內容時，`footerAlign` 可為 `left` / `right`，預設 `right`；`push` 可設定是否推擠頁面內容，預設 `false`；`closeOnOutside` 可設定點擊抽屜以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；多個抽屜同時展開時，最後點擊的層級較高，觸發按鈕以 `data-drawer-trigger` 對應 `triggerId`；新抽屜先對設計規範
-- 彈窗使用 `GlassDialog`，`size` 可為 `sm` / `md` / `lg` / `auto` 或自訂 px，預設 `md`；自訂 px 對齊 8 的倍數；`height` 預設 `auto`；`overlay`、`closeOnEscape`、`showClose` 預設 `true`；`closeOnOutside` 可設定點擊彈窗以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；`header` 可自訂；`footer` / `footerLeft` / `footerRight` 可自訂並固定顯示在底部；內容過長時在彈窗內 Y 軸捲動，header 與 footer 固定；`position` 為九宮格，預設 `center`；外圈 16、圓角 24；內距走 `--dialog-padding`，預設 16，只允許 8、16、24、32、40，在彈窗規範頁調整；玻璃透明度走 `--glass-opacity-dialog`；新彈窗先對設計規範
+- 抽屜使用 `GlassDrawer`，`side` 可為 `left` / `right` / `top` / `bottom`，預設 `right`；左側貼齊內容區塊且上緣從 Header 下方開始；上方在 Header 下方展開收合且寬度同內容區塊；下方寬度同內容區塊；外圈 16、圓角 24；各方向玻璃透明度與遮罩以由右向左為準；內距分成上、右、下、左，預設上、下、左 16、右 8，只允許 8、16、24、32、40，在抽屜規範頁調整；`footer` 可自訂並固定顯示在底部，內容捲動時仍可見；`footerLeft` / `footerRight` 可分別放入靠左、靠右的元件內容；未指定左右內容時，`footerAlign` 可為 `left` / `right`，預設 `right`；`push` 可設定是否推擠頁面內容，預設 `false`；`closeOnOutside` 可設定點擊抽屜以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；多個抽屜同時展開時，最後點擊的層級較高，觸發按鈕以 `data-drawer-trigger` 對應 `triggerId`；新抽屜先對設計規範
+- 彈窗使用 `GlassDialog`，`size` 可為 `sm` / `md` / `lg` / `auto` 或自訂 px，預設 `md`；自訂 px 對齊 8 的倍數；`height` 預設 `auto`；`overlay`、`closeOnEscape`、`showClose` 預設 `true`；`closeOnOutside` 可設定點擊彈窗以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；`header` 可自訂；`footer` / `footerLeft` / `footerRight` 可自訂並固定顯示在底部；內容過長時在彈窗內 Y 軸捲動，header 與 footer 固定；`position` 為九宮格，預設 `center`；外圈 16、圓角 24；內距分成上、右、下、左，預設上、下、左 16、右 8，只允許 8、16、24、32、40，在彈窗規範頁調整；玻璃透明度走 `--glass-opacity-dialog`；新彈窗先對設計規範
 - 不要在頁面重做導航、Header、主題切換、捲軸或另一套卡片樣式
 - 設計規範分類緊接在首頁之後；新增規範必須同步新增頁面，並呈現預覽、使用說明、引用方式、參數說明。參數說明分成使用參數與設計參數，都以 Markdown 表格呈現名稱、型別、預設與說明
 - 主題與模組預設參數集中在 `apps/web/theme-defaults.json`，不要再到各模組檔案改預設值

@@ -49,7 +49,6 @@ export type GlassTableColumn<T> = {
   text: (row: T) => string;
   cell?: (row: T) => ReactNode;
   pinned?: GlassTablePin;
-  hideHeader?: boolean;
   defaultHidden?: boolean;
   edit?: GlassTableColumnEdit<T> | false;
 };
@@ -100,6 +99,7 @@ export type GlassTableConfig<T extends object> = {
       display?: boolean;
       columns?: number;
     };
+    wrap?: boolean;
     edit?: {
       mode: GlassTableEditMode;
       execution?: Record<string, GlassTableEditExecution>;
@@ -146,6 +146,7 @@ export type GlassTableViewProps<T extends object> = GlassTableProps<T> & {
   showRecordCount?: boolean;
   showPageSwitch?: boolean;
   showPageSize?: boolean;
+  wrap?: boolean;
 };
 
 export type TableColumnOption = {

@@ -114,7 +114,7 @@ export const TABLE_PREVIEW_COLUMNS: GlassTableColumn<TablePreviewRow>[] = [
   { id: "tags", header: "標籤", text: (row) => row.tags },
   { id: "note", header: "備註", text: (row) => row.note },
   { id: "description", header: "說明", text: (row) => row.description },
-  { id: "path", header: "路徑", text: (row) => row.path, hideHeader: true },
+  { id: "path", header: "路徑", text: (row) => row.path },
   { id: "code", header: "代碼", text: (row) => row.code, pinned: "end", edit: false },
 ];
 

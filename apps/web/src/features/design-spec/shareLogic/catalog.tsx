@@ -1,18 +1,4 @@
-import { ButtonPreview } from "../ButtonPreview";
-import { CardPreview } from "../CardPreview";
-import { ColorPreview } from "../ColorPreview";
-import { DialogPreview } from "../DialogPreview";
-import { DrawerPreview } from "../DrawerPreview";
-import { FormPreview } from "../FormPreview";
-import { GlassPreview } from "../GlassPreview";
-import { HeaderPreview } from "../HeaderPreview";
-import { RadiusPreview } from "../RadiusPreview";
-import { ScrollPreview } from "../ScrollPreview";
-import { SpacingPreview } from "../SpacingPreview";
-import { StatePreview } from "../StatePreview";
-import { TablePreview } from "../TablePreview";
-import { TimePreview } from "../TimePreview";
-import { TogglePreview } from "../TogglePreview";
+import { lazySpecPreview } from "./lazy-preview";
 import {
   BUTTON_TOKEN_PARAMS,
   CARD_TOKEN_PARAMS,
@@ -25,7 +11,7 @@ import {
   RADIUS_TOKEN_PARAMS,
   SCROLL_TOKEN_PARAMS,
   SPACING_TOKEN_PARAMS,
-  STATE_TOKEN_PARAMS,
+  TOOLTIP_TOKEN_PARAMS,
   TABLE_TOKEN_PARAMS,
   TIME_TOKEN_PARAMS,
   TOGGLE_TOKEN_PARAMS,
@@ -61,7 +47,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
 <p className="text-failure">失敗</p>`,
     usageParams: [],
     designParams: COLOR_TOKEN_PARAMS,
-    preview: <ColorPreview />,
+    preview: lazySpecPreview(() => import("../ColorPreview"), "ColorPreview"),
   },
   {
     id: "design-buttons",
@@ -135,7 +121,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: BUTTON_TOKEN_PARAMS,
-    preview: <ButtonPreview />,
+    preview: lazySpecPreview(() => import("../ButtonPreview"), "ButtonPreview"),
   },
   {
     id: "design-forms",
@@ -286,14 +272,14 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: FORM_TOKEN_PARAMS,
-    preview: <FormPreview />,
+    preview: lazySpecPreview(() => import("../FormPreview"), "FormPreview"),
   },
   {
     id: "design-cards",
     path: "/design-spec/cards",
     title: "卡片",
     eyebrow: "Design",
-    description: "內容區塊使用 GlassCard，內距 24。圓角隨短邊與面積縮放。總覽指標使用統計小卡。",
+    description: "內容區塊使用 GlassCard，上下與左右內距 16。圓角隨短邊與面積縮放。總覽指標使用統計小卡。",
     usage: [
       "一張卡片承載一段完整內容，例如表單、列表項目或說明。",
       "標題用 GlassCardTitle，說明用 GlassCardDescription。",
@@ -356,8 +342,8 @@ export const DESIGN_SPECS: DesignSpec[] = [
       {
         name: "GlassCard.contentClassName",
         type: "string",
-        defaultValue: "p-[var(--card-padding)]",
-        description: "卡片內容區排版。未指定時使用 --card-padding。",
+        defaultValue: "px-[var(--card-padding-px)] py-[var(--card-padding-py)]",
+        description: "卡片內容區排版。未指定時使用 --card-padding-px 與 --card-padding-py。",
       },
       {
         name: "StatCard.className",
@@ -367,7 +353,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: CARD_TOKEN_PARAMS,
-    preview: <CardPreview />,
+    preview: lazySpecPreview(() => import("../CardPreview"), "CardPreview"),
   },
   {
     id: "design-toggles",
@@ -429,55 +415,28 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: TOGGLE_TOKEN_PARAMS,
-    preview: <TogglePreview />,
+    preview: lazySpecPreview(() => import("../TogglePreview"), "TogglePreview"),
   },
   {
     id: "design-states",
     path: "/design-spec/states",
     title: "狀態",
     eyebrow: "Design",
-    description: "載入、失敗、空白、短狀態與滿版長條提示都使用既有模組。作業區塊一次只出現一種畫面狀態。",
+    description: "載入、失敗、空白與短狀態都使用既有模組。作業區塊一次只出現一種畫面狀態。",
     usage: [
-      "頁面內的橫幅提示用 StatusBanner，寬度滿版，標題與內文可自訂。提示、警告、錯誤、成功、失敗、執行中、待處理、啟用、停用、草稿、取消都要使用對應 tone。",
       "載入中用 LoadingState，說明旁有旋轉圖示，骨架會掃光。失敗用 ErrorState，沒有資料用 EmptyState。",
       "短狀態例如「離線」使用 Badge。",
-      "正式作業畫面同一區塊一次只出現一種畫面狀態。長條提示可以和內容並存，用來說明目前狀態。",
+      "正式作業畫面同一區塊一次只出現一種畫面狀態。",
+      "滿版長條提示使用提示規範的 StatusBanner，不要留在狀態頁。",
       "不要在頁面手寫另一套錯誤紅字區塊。",
     ],
-    imports: ['import { StatusBanner, LoadingState, ErrorState, EmptyState, Badge } from "@/components/ui";'],
-    example: `<StatusBanner tone="warning" title="警告">
-  這項變更還沒送出，離開前請再確認一次。
-</StatusBanner>
-{loading ? <LoadingState label="正在讀取列表…" /> : null}
+    imports: ['import { LoadingState, ErrorState, EmptyState, Badge } from "@/components/ui";'],
+    example: `{loading ? <LoadingState label="正在讀取列表…" /> : null}
 {!loading && error ? <ErrorState message={error} onRetry={reload} /> : null}
 {!loading && !error && items.length === 0 ? (
   <EmptyState title="尚無資料" description="建立第一筆後會出現在這裡。" />
 ) : null}`,
     usageParams: [
-      {
-        name: "StatusBanner.tone",
-        type: '"info" | "warning" | "error" | "success" | "failure" | "running" | "pending" | "active" | "disabled" | "draft" | "cancelled"',
-        defaultValue: "必填",
-        description: "長條提示的狀態。底色走對應色玻璃，文字與圖示走語意色。",
-      },
-      {
-        name: "StatusBanner.title",
-        type: "string",
-        defaultValue: "無",
-        description: "提示標題。可依這次狀態自行撰寫。",
-      },
-      {
-        name: "StatusBanner.children",
-        type: "ReactNode",
-        defaultValue: "無",
-        description: "自訂提示內容。",
-      },
-      {
-        name: "StatusBanner.action",
-        type: "ReactNode",
-        defaultValue: "無",
-        description: "右側操作，例如了解或關閉。",
-      },
       {
         name: "LoadingState.label",
         type: "string",
@@ -520,6 +479,72 @@ export const DESIGN_SPECS: DesignSpec[] = [
         defaultValue: '"讀取失敗"',
         description: "失敗狀態標題。",
       },
+    ],
+    designParams: [],
+    preview: lazySpecPreview(() => import("../StatePreview"), "StatePreview"),
+  },
+  {
+    id: "design-tooltip",
+    path: "/design-spec/tooltip",
+    title: "提示",
+    eyebrow: "Design",
+    description: "聚焦或滑過時的說明使用 GlassTooltip。滿版長條提示使用 StatusBanner。",
+    usage: [
+      "圖示、截斷文字與需要補充的操作，聚焦或滑過後用 GlassTooltip 顯示說明。滑鼠可以移入提示並選取文字。淺色主題用深色提示，深色主題用淺色提示。位置依空間在上下左右調整，預設先試上方與下方。同一時間只顯示一個提示。不要使用瀏覽器原生 title 提示。",
+      "說明文字放在 content。沒有內容時不顯示提示。",
+      "頁面內的橫幅提示用 StatusBanner，寬度滿版，標題與內文可自訂。提示、警告、錯誤、成功、失敗、執行中、待處理、啟用、停用、草稿、取消都要使用對應 tone。",
+      "長條提示可以和內容並存，用來說明目前狀態。狀態色、內距與間距在本頁調適。",
+    ],
+    imports: ['import { GlassTooltip, StatusBanner } from "@/components/ui";'],
+    example: `<GlassTooltip content="儲存 (Ctrl+Enter)">
+  <GlassButton tone="update">儲存</GlassButton>
+</GlassTooltip>
+<StatusBanner tone="warning" title="警告">
+  這項變更還沒送出，離開前請再確認一次。
+</StatusBanner>`,
+    usageParams: [
+      {
+        name: "GlassTooltip.content",
+        type: "ReactNode",
+        defaultValue: "無",
+        description: "聚焦或滑過後顯示的說明。沒有內容時不顯示提示。",
+      },
+      {
+        name: "GlassTooltip.side",
+        type: '"top" | "right" | "bottom" | "left"',
+        defaultValue: '"top"',
+        description: "優先方向。空間不足時改到上下左右其他方向，預設先試上方與下方。",
+      },
+      {
+        name: "GlassTooltip.block",
+        type: "boolean",
+        defaultValue: "false",
+        description: "觸發區是否佔滿寬度。截斷文字使用 true。",
+      },
+      {
+        name: "StatusBanner.tone",
+        type: '"info" | "warning" | "error" | "success" | "failure" | "running" | "pending" | "active" | "disabled" | "draft" | "cancelled"',
+        defaultValue: "必填",
+        description: "長條提示的狀態。底色走對應色玻璃，文字與圖示走語意色。",
+      },
+      {
+        name: "StatusBanner.title",
+        type: "string",
+        defaultValue: "無",
+        description: "提示標題。可依這次狀態自行撰寫。",
+      },
+      {
+        name: "StatusBanner.children",
+        type: "ReactNode",
+        defaultValue: "無",
+        description: "自訂提示內容。",
+      },
+      {
+        name: "StatusBanner.action",
+        type: "ReactNode",
+        defaultValue: "無",
+        description: "右側操作，例如了解或關閉。",
+      },
       {
         name: "StatusBanner.className",
         type: "string",
@@ -527,8 +552,8 @@ export const DESIGN_SPECS: DesignSpec[] = [
         description: "長條提示外層 class。",
       },
     ],
-    designParams: STATE_TOKEN_PARAMS,
-    preview: <StatePreview />,
+    designParams: TOOLTIP_TOKEN_PARAMS,
+    preview: lazySpecPreview(() => import("../TooltipPreview"), "TooltipPreview"),
   },
   {
     id: "design-spacing",
@@ -538,14 +563,14 @@ export const DESIGN_SPECS: DesignSpec[] = [
     description: "間距、尺寸、圓角、字級、模糊都用 8 的倍數。",
     usage: [
       "允許值包含 8、16、24、32、40、48、64。",
-      "最小間距預設 8，一般間距預設 16，區塊內距預設 24。間距可在本頁調整，只允許 8、16、24、32、40。",
+      "最小間距預設 8，一般間距預設 16，區塊上下內距與左右內距預設 24。間距與內距可在本頁調整，只允許 8、16、24、32、40。",
       "圓角跟著區塊短邊與面積比例縮放。區塊圓角在圓角頁調整。膠囊與圖示按鈕圓角為短邊一半。",
       "頁標題預設 32 / 行高 40；其餘文字預設 16 / 行高 24。",
       "指標數字預設 24。字級可在本頁調整，只允許 16、24、32、40。",
       "禁止 12、14、20、text-sm、p-3、gap-3 這類非 8 倍數。",
     ],
     imports: ["間距與字級直接使用 Tailwind 對應 class，來源見 docs/10-design-system.md。"],
-    example: `<div className="grid gap-6 p-6">
+    example: `<div className="grid gap-6 px-[var(--space-card-px)] py-[var(--space-card-py)]">
   <h1 className="text-title">頁標題</h1>
   <p className="text-base leading-6">內文</p>
 </div>`,
@@ -563,10 +588,10 @@ export const DESIGN_SPECS: DesignSpec[] = [
         description: "一般間距。",
       },
       {
-        name: "p-6 / gap-6",
+        name: "區塊內距 / gap-6",
         type: "spacing",
         defaultValue: "24",
-        description: "區塊內距。",
+        description: "區塊上下內距與左右內距。gap-6 沿用上下內距。",
       },
       {
         name: "h-12",
@@ -582,7 +607,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: SPACING_TOKEN_PARAMS,
-    preview: <SpacingPreview />,
+    preview: lazySpecPreview(() => import("../SpacingPreview"), "SpacingPreview"),
   },
   {
     id: "design-radius",
@@ -602,7 +627,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       "圓角權杖來源：apps/web/src/index.css",
       'import { GlassSurface } from "@/components/ui";',
     ],
-    example: `<GlassSurface tint={0.4} radius={24} panel contentClassName="p-6">
+    example: `<GlassSurface tint={0.4} radius={24} panel contentClassName="px-[var(--space-card-px)] py-[var(--space-card-py)]">
   內容
 </GlassSurface>`,
     usageParams: [
@@ -614,7 +639,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: RADIUS_TOKEN_PARAMS,
-    preview: <RadiusPreview />,
+    preview: lazySpecPreview(() => import("../RadiusPreview"), "RadiusPreview"),
   },
   {
     id: "design-glass",
@@ -631,7 +656,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       "新畫面優先用 GlassCard、GlassButton、GlassInput，不要直接重做玻璃引擎。",
     ],
     imports: ['import { GlassSurface } from "@/components/ui";'],
-    example: `<GlassSurface tint={0.4} radius={24} panel contentClassName="p-6">
+    example: `<GlassSurface tint={0.4} radius={24} panel contentClassName="px-[var(--space-card-px)] py-[var(--space-card-py)]">
   內容
 </GlassSurface>`,
     usageParams: [
@@ -691,7 +716,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: GLASS_TOKEN_PARAMS,
-    preview: <GlassPreview />,
+    preview: lazySpecPreview(() => import("../GlassPreview"), "GlassPreview"),
   },
   {
     id: "design-header",
@@ -739,7 +764,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: HEADER_TOKEN_PARAMS,
-    preview: <HeaderPreview />,
+    preview: lazySpecPreview(() => import("../HeaderPreview"), "HeaderPreview"),
   },
   {
     id: "design-scroll",
@@ -805,7 +830,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: SCROLL_TOKEN_PARAMS,
-    preview: <ScrollPreview />,
+    preview: lazySpecPreview(() => import("../ScrollPreview"), "ScrollPreview"),
   },
   {
     id: "design-drawer",
@@ -817,7 +842,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       "側邊設定或補充內容使用 GlassDrawer。side 可為 left、right、top、bottom，預設 right，也就是由右向左展開。",
       "左側抽屜貼齊內容區塊，不覆蓋導航，上緣從 Header 下方開始。展開與收合都在內容區塊內進行。上方抽屜在 Header 下方展開收合，寬度與內容區塊相同。下方抽屜寬度與內容區塊相同。",
       "外圈間距 16，使用 panel 玻璃。圓角隨短邊與面積縮放。各方向抽屜的玻璃透明度與遮罩，都以由右向左為準。",
-      "抽屜區塊內距走 --drawer-padding，預設 16，只允許 8、16、24、32、40，可在本頁調整。上、下、左使用此內距，右側維持 8，讓捲軸貼近抽屜右緣。",
+      "抽屜內距分成上、右、下、左，預設上、下、左 16、右 8，只允許 8、16、24、32、40，可在本頁調整。右側預設較小，讓捲軸貼近抽屜右緣。",
       "一般抽屜可點擊遮罩、關閉按鈕或 Escape 收合。",
       "多個抽屜同時展開時，最後點擊的抽屜層級較高。已開啟但被蓋住的抽屜，再點一次觸發按鈕會提到最上層。Escape 或點擊外部只收合最上層的抽屜。",
       "closeOnOutside 可設定點擊抽屜以外是否收合。有遮罩時預設 true，無遮罩時預設 false。為 false 時可用關閉按鈕或 Escape 收合。",
@@ -935,7 +960,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: DRAWER_TOKEN_PARAMS,
-    preview: <DrawerPreview />,
+    preview: lazySpecPreview(() => import("../DrawerPreview"), "DrawerPreview"),
   },
   {
     id: "design-dialog",
@@ -953,7 +978,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       "footer 可自訂，固定顯示在彈窗底部。內容捲動時 footer 仍保持可見。",
       "footerLeft 與 footerRight 可分別放入靠左、靠右的元件內容。",
       "未指定 footerLeft 或 footerRight 時，footer 依 footerAlign 對齊。footerAlign 可為 left 或 right，預設 right。",
-      "彈窗區塊內距走 --dialog-padding，預設 16，只允許 8、16、24、32、40，可在本頁調整。上、下、左使用此內距，右側維持 8，讓捲軸貼近彈窗右緣。",
+      "彈窗內距分成上、右、下、左，預設上、下、左 16、右 8，只允許 8、16、24、32、40，可在本頁調整。右側預設較小，讓捲軸貼近彈窗右緣。",
       "position 可為九宮格位置，預設 center。外圈間距 16。",
       "彈窗玻璃透明度走 --glass-opacity-dialog，淺色預設 0.256，深色預設 0.56，可在本頁調整。",
       "內容過長時在彈窗內 Y 軸捲動，捲軸貼近彈窗右緣。header 與 footer 固定，不要讓全頁跟著捲。",
@@ -1077,7 +1102,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: DIALOG_TOKEN_PARAMS,
-    preview: <DialogPreview />,
+    preview: lazySpecPreview(() => import("../DialogPreview"), "DialogPreview"),
   },
   {
     id: "design-time",
@@ -1175,7 +1200,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: TIME_TOKEN_PARAMS,
-    preview: <TimePreview />,
+    preview: lazySpecPreview(() => import("../TimePreview"), "TimePreview"),
   },
   {
     id: "design-table",
@@ -1199,12 +1224,13 @@ export const DESIGN_SPECS: DesignSpec[] = [
       "表格資料橫向捲動時，欄位名稱會一起移動並保持對齊。",
       "點擊欄位名稱可循環切換升序、降序與恢復原本順序。接著點擊其他欄位名稱會依點擊順序加入多欄排序，並以圓形外框顯示排序順序，樣式同選定頁的圓圈。各欄位各自循環，恢復時只移除該欄位的排序。隱藏欄位時會一併移除該欄位的排序。排序後回到第一頁。排序圖示始終靠右，名稱在左側剩餘空間置中。長按欄位名稱後可拖曳調整欄位順序。拖曳時以整欄快照跟隨，並預覽排列，放手後才確認換位。",
       "content.fixedColumn.checkBox 為 true 時，欄位名稱前顯示固定勾選框，循環點擊依序為固定在左側、固定在右側、取消固定。固定後欄位留在原位置，不變更欄位順序，橫向捲動到邊緣時保持可見。",
-      "欄位建置時可指定 pinned 固定欄位，true 或 start 固定在左側，end 固定在右側。橫向捲動時固定欄保持可見，固定欄背景使用與區塊相同的霧化玻璃，不另外改色。也可指定 hideHeader 隱藏欄位名稱，欄位資料仍顯示，欄位選單仍使用原本名稱。",
+      "欄位建置時可指定 pinned 固定欄位，true 或 start 固定在左側，end 固定在右側。橫向捲動時固定欄保持可見，固定欄背景使用與區塊相同的霧化玻璃，不另外改色。hideField 或 defaultHidden 隱藏的是整欄，表頭與資料一起不顯示。",
       "滑鼠在表格範圍內時，使用滾輪只捲動表格，不會影響全窗口的 Y 軸。",
       "content.edit.mode 為 Single 時，最右側固定顯示操作欄。點擊編輯圖示或雙擊該列開始編輯，操作欄改為儲存與刪除圖示。編輯相關圖示的背景使用霧面玻璃。Ctrl+Enter 更新，Esc 或點擊該列以外取消編輯。點擊編輯時開啟的下拉選單或選擇器，或操作表格 X 軸捲軸不會取消。自訂彈出區塊可加上 data-table-edit-popup。",
       "content.edit.mode 為 batch 時可直接修改多筆資料。點擊懸浮送出圖示會以彈窗列出變更內容，確認後才更新。懸浮送出圖示聚焦時使用選中色玻璃與聚焦光暈。",
       "content.edit.execution 列出可編輯的欄位與編輯方式，未列出的欄位不可編輯。type 可為 input、select、date、datetime、time。select 以 option 提供選項，search 開啟選單查詢。date 與 datetime 的 mode 可為西元或民國，預設西元；mode 只改變編輯時的顯示，寫回資料時沿用原本的年份格式。",
-      "表格排版參數走 --table-* 權杖，可在本頁調適，確認後回傳參數。可調項目包含區塊內距、內圓角、列高、儲存格內距、Header / Footer 間距、捲軸間距、查詢框、操作列、欄位選單、欄位選擇、頁碼、筆數選單、操作欄、批量送出位置、編輯欄最小寬度與可見列數。表格排版可輸入任意非負整數。",
+      "content.wrap 預設 false。文字超過資料最大寬度時不換行，超出部分以省略符號顯示。設為 true 時，表頭與資料在最大寬度內換行，列高隨內容增高。",
+      "表格排版參數走 --table-* 權杖，可在本頁調適，確認後回傳參數。可調項目包含區塊內距、內圓角、列高、儲存格內距、資料最大寬度、Header / Footer 間距、捲軸間距、查詢框、操作列、欄位選單、欄位選擇、頁碼、筆數選單、操作欄、批量送出位置、編輯欄最小寬度與可見列數。資料最大寬度預設 256。表格排版可輸入任意非負整數。",
       "查詢只篩選目前顯示的欄位，不篩選隱藏欄位，並回到第一頁。",
       "複製、CSV、Excel 匯出目前篩選、排序與顯示中的欄位資料。",
     ],
@@ -1224,6 +1250,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       hideField: "email, phone",
       fixedColumn: { left: "name", right: "code", checkBox: true },
       yScroll: { display: true, columns: 10 },
+      wrap: false,
       edit: {
         mode: "batch",
         execution: {
@@ -1317,6 +1344,12 @@ export const DESIGN_SPECS: DesignSpec[] = [
         description: "啟用內容 Y 軸時顯示的列數。",
       },
       {
+        name: "config.content.wrap",
+        type: "boolean",
+        defaultValue: "false",
+        description: "文字超過資料最大寬度時是否換行。false 時超出部分以省略符號顯示。",
+      },
+      {
         name: "config.content.edit.mode",
         type: '"batch" | "Single"',
         defaultValue: "無",
@@ -1350,7 +1383,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
         name: "columns",
         type: "GlassTableColumn[]",
         defaultValue: "依 data 第一筆的欄位產生",
-        description: "欄位定義。每欄包含 id、header、text，可另提供 cell、pinned、hideHeader、defaultHidden、edit。hideHeader 為 true 時隱藏欄位名稱，資料仍顯示。edit 可提供 value、apply、render 自訂讀寫與編輯元件。",
+        description: "欄位定義。每欄包含 id、header、text，可另提供 cell、pinned、defaultHidden、edit。defaultHidden 為 true 時整欄預設隱藏，表頭與資料都不顯示。edit 可提供 value、apply、render 自訂讀寫與編輯元件。",
       },
       {
         name: "rowKey",
@@ -1384,7 +1417,7 @@ export const DESIGN_SPECS: DesignSpec[] = [
       },
     ],
     designParams: TABLE_TOKEN_PARAMS,
-    preview: <TablePreview />,
+    preview: lazySpecPreview(() => import("../TablePreview"), "TablePreview"),
   },
 ];
 

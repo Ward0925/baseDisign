@@ -15,7 +15,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { cn } from "@/shareLogic/utils";
-import { readCssNumber } from "@/components/ui/shareLogic/css-token";
+import { readCssNumber, readCssToken, readSchemeToken } from "@/components/ui/shareLogic/css-token";
 import { resolveRadius } from "./shareLogic/radius";
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -34,18 +34,35 @@ import { resolveRadius } from "./shareLogic/radius";
 
 // ── environment ────────────────────────────────────────────────────────────
 
+const schemeListeners = new Set<() => void>();
+let stopSchemeWatch: (() => void) | null = null;
+
+function notifyScheme() {
+  for (const listener of schemeListeners) listener();
+}
+
 function subscribeScheme(cb: () => void): () => void {
   if (typeof window === "undefined") return () => undefined;
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  mq.addEventListener("change", cb);
-  const obs = new MutationObserver(cb);
-  obs.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class", "data-theme", "style"],
-  });
+  schemeListeners.add(cb);
+  if (!stopSchemeWatch) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", notifyScheme);
+    const obs = new MutationObserver(notifyScheme);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "style"],
+    });
+    stopSchemeWatch = () => {
+      mq.removeEventListener("change", notifyScheme);
+      obs.disconnect();
+    };
+  }
   return () => {
-    mq.removeEventListener("change", cb);
-    obs.disconnect();
+    schemeListeners.delete(cb);
+    if (schemeListeners.size === 0 && stopSchemeWatch) {
+      stopSchemeWatch();
+      stopSchemeWatch = null;
+    }
   };
 }
 
@@ -526,6 +543,8 @@ export interface GlassSurfaceProps extends ComponentProps<"div"> {
   panel?: boolean;
   /** CSS variable that stores the actual glass opacity, 0–1. */
   opacityVar?: string;
+  /** Force one theme's glass. Omit to follow the page theme. */
+  scheme?: "light" | "dark";
 }
 
 export function GlassSurface({
@@ -542,28 +561,30 @@ export function GlassSurface({
   children,
   panel = false,
   opacityVar,
+  scheme,
   ...props
 }: GlassSurfaceProps) {
-  const dark = useGlassDark();
+  const pageDark = useGlassDark();
+  const dark = scheme ? scheme === "dark" : pageDark;
   useGlassTick();
   const t = clamp01(tint ?? readCssNumber("--glass-tint", 0.4));
   const resolvedBlur = blur ?? readCssNumber("--glass-blur", 32);
   const resolvedSaturation = saturation ?? readCssNumber("--glass-saturation", 2);
+  const fallbackRgb = dark ? "28, 36, 48" : "236, 240, 244";
   const rgb =
     tintColor ??
-    (typeof document === "undefined"
-      ? dark
-        ? "28,36,48"
-        : "236,240,244"
-      : getComputedStyle(document.documentElement).getPropertyValue("--glass-rgb").trim() ||
-        (dark ? "28,36,48" : "236,240,244"));
+    (scheme
+      ? readSchemeToken(scheme, "--glass-rgb", fallbackRgb)
+      : readCssToken("--glass-rgb") || fallbackRgb);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const tintRef = useRef<HTMLDivElement | null>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const computedRadius = resolveRadius(box.w, box.h, radius);
   const readVarOpacity = () => {
     if (!opacityVar || typeof document === "undefined") return null;
-    const raw = getComputedStyle(document.documentElement).getPropertyValue(opacityVar).trim();
+    const raw = scheme
+      ? readSchemeToken(scheme, opacityVar, "")
+      : readCssToken(opacityVar);
     const value = Number.parseFloat(raw);
     return Number.isNaN(value) ? null : clamp01(value);
   };

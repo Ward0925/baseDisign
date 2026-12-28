@@ -10,6 +10,9 @@ describe("TablePreview", () => {
     expect(screen.getByLabelText("查詢")).toBeInTheDocument();
     expect(screen.getByText("共 300 筆")).toBeInTheDocument();
     expect(screen.getByLabelText("顯示筆數")).toBeInTheDocument();
+    const wrapToggle = within(screen.getByLabelText("文字換行"));
+    expect(wrapToggle.getByRole("button", { name: "換行" })).toHaveAttribute("aria-pressed", "false");
+    expect(wrapToggle.getByRole("button", { name: "不換行" })).toHaveAttribute("aria-pressed", "true");
     for (const label of ["Y 軸", "欄位選擇區塊"]) {
       const toggle = within(screen.getByLabelText(label));
       expect(toggle.getByRole("button", { name: "顯示" })).toBeInTheDocument();

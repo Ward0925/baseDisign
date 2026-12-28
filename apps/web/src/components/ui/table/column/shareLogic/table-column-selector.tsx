@@ -37,7 +37,7 @@ export function TableColumnSelector({
   return (
     <GlassCard
       className="min-w-0"
-      contentClassName="p-[var(--table-card-padding)]"
+      contentClassName="px-[var(--table-card-padding-px)] py-[var(--table-card-padding-py)]"
       style={{ marginBottom: "var(--table-selector-gap)" }}
       data-table-column-selector=""
     >

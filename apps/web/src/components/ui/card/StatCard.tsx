@@ -18,7 +18,7 @@ export function StatCard({ label, value, hint, tone, className }: StatCardProps)
   const valueClassName = "text-metric font-semibold";
 
   return (
-    <GlassCard className={className} contentClassName="p-[var(--stat-card-padding)]">
+    <GlassCard className={className} contentClassName="px-[var(--stat-card-padding-px)] py-[var(--stat-card-padding-py)]">
       {hint ? (
         <div className="flex items-center justify-between gap-4">
           <div className="grid min-w-0 gap-2">
@@ -49,7 +49,7 @@ export function StatCardGrid({
   className?: string;
 }) {
   const columns = readStatCardColumns();
-  const gap = readCssPx("--stat-card-gap", 16);
+  const gap = readCssPx("--stat-card-gap", 8);
   const minCard = readCssPx("--stat-card-min-width", 192);
 
   return (

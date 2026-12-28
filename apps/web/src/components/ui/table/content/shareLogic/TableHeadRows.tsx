@@ -4,7 +4,7 @@ import { TableHead, TableRow } from "../../table";
 import type { TableContentState } from "./content-state";
 
 export function TableHeadRows<T extends object>({ state }: { state: TableContentState<T> }) {
-  const { data, columns, pin, showYAxis, showPinToggle, showActions } = state;
+  const { data, columns, pin, showYAxis, showPinToggle, showActions, wrap } = state;
   const { table } = data;
 
   return table.getHeaderGroups().map((headerGroup) => (
@@ -15,7 +15,6 @@ export function TableHeadRows<T extends object>({ state }: { state: TableContent
         const canSort = header.column.getCanSort();
         const source = columns.byId[id];
         const label = source?.header ?? String(header.column.columnDef.header ?? "");
-        const hideHeader = Boolean(source?.hideHeader);
         const sortIndex = header.column.getSortIndex();
         const showSortIndex = table.state.sorting.length > 1 && sortIndex >= 0;
         const pinned = pin.isPinned(id);
@@ -26,6 +25,8 @@ export function TableHeadRows<T extends object>({ state }: { state: TableContent
             aria-label={label}
             aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none"}
             className={`border-b border-border ${
+              wrap ? "h-auto min-h-[var(--table-row-height)] whitespace-normal" : ""
+            } ${
               pinned
                 ? "bg-transparent"
                 : showYAxis
@@ -36,6 +37,7 @@ export function TableHeadRows<T extends object>({ state }: { state: TableContent
             }`}
             style={{
               ...pin.cellStyle(id, "header"),
+              maxWidth: "var(--table-cell-max-width)",
               ...(dragging ? { opacity: 0.4 } : undefined),
             }}
             {...columns.drag.getHeaderProps(id)}
@@ -56,7 +58,9 @@ export function TableHeadRows<T extends object>({ state }: { state: TableContent
                   <button
                     type="button"
                     aria-label={label}
-                    className={`flex h-full min-w-0 flex-1 items-center font-semibold whitespace-nowrap ${
+                    className={`flex h-full min-w-0 flex-1 items-center font-semibold ${
+                      wrap ? "whitespace-normal" : "whitespace-nowrap"
+                    } ${
                       sorted ? "text-foreground" : "text-muted-foreground"
                     }`}
                     onClick={() => {
@@ -64,7 +68,16 @@ export function TableHeadRows<T extends object>({ state }: { state: TableContent
                       data.cycleSort(id);
                     }}
                   >
-                    <span className="min-w-0 flex-1 truncate text-center">{hideHeader ? "" : label}</span>
+                    <span
+                      className={
+                        wrap
+                          ? "min-w-0 flex-1 whitespace-normal break-words text-center"
+                          : "min-w-0 flex-1 truncate text-center"
+                      }
+                      style={{ maxWidth: "var(--table-cell-max-width)" }}
+                    >
+                      {label}
+                    </span>
                     {showSortIndex ? (
                       <span
                         aria-hidden
@@ -88,7 +101,7 @@ export function TableHeadRows<T extends object>({ state }: { state: TableContent
                       <ChevronsUpDown className="size-4 shrink-0" />
                     )}
                   </button>
-                ) : hideHeader ? null : (
+                ) : (
                   <table.FlexRender header={header} />
                 )}
               </div>

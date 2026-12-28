@@ -137,6 +137,27 @@ describe("GlassTable config", () => {
     expect(onRowUpdate.mock.calls[0][0].after).toMatchObject({ status: "off", day: "2026-12-05" });
   });
 
+  it("clips overflowing text unless content.wrap is enabled", () => {
+    const { rerender } = render(
+      <GlassTable
+        columns={[{ id: "name", header: "名稱", text: (row: Row) => row.name }]}
+        config={{ data: rows }}
+      />,
+    );
+    expect(screen.getByText("資料 1")).toHaveClass("truncate");
+
+    rerender(
+      <GlassTable
+        columns={[{ id: "name", header: "名稱", text: (row: Row) => row.name }]}
+        config={{ data: rows, content: { wrap: true } }}
+      />,
+    );
+    const text = screen.getByText("資料 1");
+    expect(text).toHaveClass("break-words");
+    expect(text).not.toHaveClass("truncate");
+    expect(text.closest("td")).toHaveClass("whitespace-normal");
+  });
+
   it("enables batch editing", () => {
     render(
       <GlassTable

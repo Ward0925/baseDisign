@@ -5,6 +5,7 @@ export * from "./form";
 export * from "./time";
 export * from "./toggle";
 export * from "./state";
+export * from "./tooltip";
 export * from "./scroll";
 export * from "./drawer";
 export * from "./dialog";

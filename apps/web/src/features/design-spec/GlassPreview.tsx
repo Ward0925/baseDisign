@@ -17,13 +17,13 @@ export function GlassPreview() {
     <SpecPreviewLayout columns={1}>
       <SpecPreviewCard title="標準玻璃">
         <div className="grid gap-4 md:grid-cols-2">
-          <GlassSurface tint={0.4} radius={24} panel opacityVar="--glass-opacity-card" contentClassName="p-6">
+          <GlassSurface tint={0.4} radius={24} panel opacityVar="--glass-opacity-card" contentClassName="px-[var(--space-card-px)] py-[var(--space-card-py)]">
             <p className="text-base leading-6 font-semibold">標準玻璃</p>
             <p className="mt-2 text-base leading-6 text-muted-foreground">
               tint 0.4、blur 32。圓角隨區塊尺寸縮放。背景圖要看得到。深色主題的區塊玻璃較濃。
             </p>
           </GlassSurface>
-          <GlassSurface tint={0.4} radius={24} panel opacityVar="--glass-opacity-card" blur={32} contentClassName="p-6">
+          <GlassSurface tint={0.4} radius={24} panel opacityVar="--glass-opacity-card" blur={32} contentClassName="px-[var(--space-card-px)] py-[var(--space-card-py)]">
             <p className="text-base leading-6 font-semibold">聚焦仍透明</p>
             <p className="mt-2 text-base leading-6 text-muted-foreground">
               色玻璃保持可透視，不要改成實心白面板。

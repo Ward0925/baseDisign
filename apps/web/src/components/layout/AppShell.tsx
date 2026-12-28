@@ -86,7 +86,7 @@ export function AppShell() {
                   opacityVar="--glass-opacity-shell"
                   className={SHELL_CONTENT_CLASS}
                   data-shell-content=""
-                  contentClassName="p-4 md:p-6"
+                  contentClassName="px-4 py-4 md:px-[var(--space-card-px)] md:py-[var(--space-card-py)]"
                 >
                   <Outlet />
                 </GlassSurface>
@@ -171,7 +171,6 @@ function Brand({
       type="button"
       onClick={cycleMode}
       aria-label={`目前為${navModeLabel(mode)}，點擊切換為${nextLabel}`}
-      title={`切換為${nextLabel}`}
       className={cn(
         "flex items-center gap-2 rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring",
         collapsed ? "mb-4 justify-center p-2" : compact ? "shrink-0" : "mb-4 px-2 py-2",

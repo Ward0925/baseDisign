@@ -93,7 +93,7 @@ export function GlassToggleGroup({
         radius={9999}
         className={cn(
           "relative inline-flex",
-          compact ? "h-[var(--toggle-compact-height,2rem)] p-0" : "p-[var(--toggle-padding)]",
+          compact ? "h-[var(--toggle-compact-height,2rem)] p-0" : "px-[var(--toggle-padding-px)] py-[var(--toggle-padding-py)]",
           className,
         )}
         {...props}

@@ -12,6 +12,7 @@ import {
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import { GlassSurface } from "@/components/ui/glass";
 import { ScrollArea } from "@/components/ui/scroll";
 import { readCssPx } from "@/components/ui/shareLogic/css-token";
@@ -333,7 +334,7 @@ export function GlassDrawer({
     };
   }, [open, onOpenChange, triggerId, closeOnOutside]);
 
-  if (typeof document === "undefined") return null;
+  if (typeof document === "undefined" || (!open && parked)) return null;
 
   const panel = (
     <aside
@@ -359,13 +360,15 @@ export function GlassDrawer({
         panel
         opacityVar="--glass-opacity-drawer"
         className="h-full"
-        contentClassName="flex h-full min-h-0 flex-col pt-[var(--drawer-padding)] pb-[var(--drawer-padding)] pl-[var(--drawer-padding)] pr-2"
+        contentClassName="flex h-full min-h-0 flex-col pt-[var(--drawer-padding-top)] pr-[var(--drawer-padding-right)] pb-[var(--drawer-padding-bottom)] pl-[var(--drawer-padding-left)]"
       >
         <div className="mb-4 flex items-center justify-between gap-4 pr-2">
           <h2 className="text-base leading-6 font-semibold">{title}</h2>
+          <GlassTooltip content="關閉">
           <GlassButton size="sm" aria-label="關閉" onClick={() => onOpenChange(false)}>
             <X className="size-4" />
           </GlassButton>
+          </GlassTooltip>
         </div>
         <ScrollArea axis="y" flush className="min-h-0 flex-1" viewportClassName="h-full">
           <div className="grid gap-6 pr-2">{children}</div>

@@ -8,13 +8,14 @@ export function SpacingPreview() {
   useTokens();
   const min = readEditorValue("--space-min");
   const space = readEditorValue("--space");
-  const card = readEditorValue("--space-card");
+  const cardPy = readEditorValue("--space-card-py");
+  const cardPx = readEditorValue("--space-card-px");
 
   return (
     <SpecPreviewLayout>
       <SpecPreviewCard
         title="間距"
-        description={`最小間距 ${min}、一般間距 ${space}、區塊內距 ${card}。`}
+        description={`最小間距 ${min}、一般間距 ${space}、區塊上下內距 ${cardPy}、區塊左右內距 ${cardPx}。`}
         wide
       >
         <div className="flex flex-wrap items-end gap-4">
@@ -33,7 +34,7 @@ export function SpacingPreview() {
           <div className="h-8 rounded-2xl bg-primary/24" />
           <div className="h-8 rounded-2xl bg-primary/24" />
         </div>
-        <div className="grid gap-6 rounded-3xl border border-border p-6">
+        <div className="grid gap-6 rounded-3xl border border-border px-[var(--space-card-px)] py-[var(--space-card-py)]">
           <div className="h-8 rounded-2xl bg-primary/24" />
           <div className="h-8 rounded-2xl bg-primary/24" />
         </div>

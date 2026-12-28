@@ -21,6 +21,16 @@ function DrawerHarness({ closeOnOutside }: { closeOnOutside?: boolean }) {
 }
 
 describe("GlassDrawer", () => {
+  it("does not mount content while closed", () => {
+    render(
+      <GlassDrawer open={false} onOpenChange={() => undefined} title="關閉">
+        <p>隱藏內容</p>
+      </GlassDrawer>,
+    );
+    expect(screen.queryByText("隱藏內容")).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "關閉" })).not.toBeInTheDocument();
+  });
+
   it("stays open on outside click by default without an overlay", async () => {
     const user = userEvent.setup();
     render(<DrawerHarness />);

@@ -23,6 +23,7 @@ import {
   STAT_CARD_COLUMN_FIELDS,
   STAT_CARD_PADDING_FIELDS,
   STATE_LAYOUT_FIELDS,
+  TOOLTIP_LAYOUT_FIELDS,
   TABLE_SPACE_FIELDS,
   TABLE_VIEWPORT_FIELDS,
   TIME_LAYOUT_FIELDS,
@@ -108,7 +109,7 @@ export const TOGGLE_TOKEN_PARAMS: SpecParam[] = [
   ...layoutParams(TOGGLE_LAYOUT_FIELDS, "px"),
 ];
 
-export const STATE_TOKEN_PARAMS: SpecParam[] = [
+export const TOOLTIP_TOKEN_PARAMS: SpecParam[] = [
   ...colorParams(
     BUTTON_COLOR_FIELDS.filter((field) =>
       ["--info", "--warning", "--error", "--success", "--failure", "--running", "--pending", "--active", "--disabled", "--draft", "--cancelled"].includes(
@@ -117,6 +118,7 @@ export const STATE_TOKEN_PARAMS: SpecParam[] = [
     ),
     (label) => `${label}狀態色。`,
   ),
+  ...layoutParams(TOOLTIP_LAYOUT_FIELDS, "px"),
   ...layoutParams(STATE_LAYOUT_FIELDS, "px"),
 ];
 

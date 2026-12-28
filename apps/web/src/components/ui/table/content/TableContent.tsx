@@ -18,7 +18,7 @@ export function TableContent<T extends object>({
   state: TableContentState<T>;
   metrics: TableMetrics;
 }) {
-  const { data, columns, pin, edit, showYAxis, showPinToggle, showActions, batchEditable } = state;
+  const { data, columns, pin, edit, showYAxis, showPinToggle, showActions, batchEditable, wrap } = state;
   const { table, pageRows, visibleColumns } = data;
   const { rowHeight, scrollGap, viewportRows, xBarSpace, radius } = metrics;
   const blockRef = useRef<HTMLDivElement | null>(null);
@@ -34,8 +34,14 @@ export function TableContent<T extends object>({
     count: pageRows.length,
     getScrollElement: () => viewportRef.current,
     estimateSize: () => rowHeight,
+    measureElement: wrap ? (element) => element.getBoundingClientRect().height : undefined,
     overscan: 8,
   });
+
+  useLayoutEffect(() => {
+    if (wrap) return;
+    for (let index = 0; index < pageRows.length; index += 1) rowVirtualizer.resizeItem(index, rowHeight);
+  }, [wrap, rowHeight, pageRows.length, rowVirtualizer]);
   const virtualRows = rowVirtualizer.getVirtualItems();
   const useVirtualRows = virtualRows.length > 0;
   const paddingTop = useVirtualRows ? (virtualRows[0]?.start ?? 0) : 0;
@@ -201,7 +207,15 @@ export function TableContent<T extends object>({
                     {(useVirtualRows ? virtualRows : pageRows.map((_, index) => ({ index }))).map(
                       (virtualRow) => {
                         const row = pageRows[virtualRow.index];
-                        return row ? <TableBodyRow key={row.id} row={row} state={state} /> : null;
+                        return row ? (
+                          <TableBodyRow
+                            key={row.id}
+                            row={row}
+                            state={state}
+                            rowIndex={virtualRow.index}
+                            measure={wrap ? rowVirtualizer.measureElement : undefined}
+                          />
+                        ) : null;
                       },
                     )}
                     {paddingBottom > 0 ? (

@@ -170,7 +170,7 @@ export function TableColumnPicker({ columns, onToggle, onToggleAll }: TableColum
                 radius={24}
                 panel
                 opacityVar="--glass-opacity-card"
-                contentClassName="grid gap-0 p-[var(--table-column-menu-padding)]"
+                contentClassName="grid gap-0 px-[var(--table-column-menu-padding-px)] py-[var(--table-column-menu-padding-py)]"
               >
                 <div className="pr-2">
                   <ColumnCheck

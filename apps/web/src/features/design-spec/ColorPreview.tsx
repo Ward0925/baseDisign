@@ -41,7 +41,7 @@ export function ColorPreview() {
   return (
     <SpecPreviewLayout columns={1}>
       <SpecPreviewCard title="畫面範例">
-        <GlassSurface tint={0.4} radius={24} panel contentClassName="grid gap-4 p-6">
+        <GlassSurface tint={0.4} radius={24} panel contentClassName="grid gap-4 px-[var(--space-card-px)] py-[var(--space-card-py)]">
           <p className="text-title tracking-tight text-foreground">頁標題</p>
           <p className="text-base leading-6 text-foreground">內文使用主要文字色。</p>
           <p className="text-base leading-6 text-muted-foreground">次要說明文字</p>

@@ -10,6 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import { GlassSurface } from "@/components/ui/glass";
 import { ScrollArea } from "@/components/ui/scroll";
 import { readCssPx } from "@/components/ui/shareLogic/css-token";
@@ -237,7 +238,7 @@ export function GlassDialog({
             height === "auto" ? "h-auto" : "h-full",
           )}
           contentClassName={cn(
-            "flex min-h-0 max-h-[inherit] flex-col overflow-hidden pt-[var(--dialog-padding)] pb-[var(--dialog-padding)] pl-[var(--dialog-padding)] pr-2",
+            "flex min-h-0 max-h-[inherit] flex-col overflow-hidden pt-[var(--dialog-padding-top)] pr-[var(--dialog-padding-right)] pb-[var(--dialog-padding-bottom)] pl-[var(--dialog-padding-left)]",
             height === "auto" ? "h-auto" : "h-full",
           )}
         >
@@ -253,9 +254,11 @@ export function GlassDialog({
               )}
             </div>
             {showClose ? (
+              <GlassTooltip content="關閉">
               <GlassButton size="sm" aria-label="關閉" onClick={() => onOpenChange(false)}>
                 <X className="size-4" />
               </GlassButton>
+              </GlassTooltip>
             ) : null}
           </div>
           <ScrollArea

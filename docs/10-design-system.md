@@ -28,7 +28,8 @@
 | --- | --- | --- |
 | 最小間距 | 8 | `gap-2`、`p-2` |
 | 一般間距 | 16 | `gap-4`、`p-4` |
-| 區塊內距 | 24 | `p-6`、`gap-6` |
+| 區塊上下內距 | 24 | `py`、`gap-6` |
+| 區塊左右內距 | 24 | `px` |
 | 頁面大標 | 預設 32 / 行高 40 | `text-title` |
 | 內文、導航、按鈕 | 預設 16 / 行高 24 | `text-base leading-6` |
 | 圖示 | 16 | `size-4` |
@@ -117,7 +118,8 @@
 
 - 最小間距：`--space-min`，預設 8，對應 `gap-2`、`p-2`
 - 一般間距：`--space`，預設 16，對應 `gap-4`、`p-4`
-- 區塊內距：`--space-card`，預設 24，對應 `p-6`、`gap-6`
+- 區塊上下內距：`--space-card-py`，預設 24，`gap-6` 沿用此值
+- 區塊左右內距：`--space-card-px`，預設 24
 
 間距只允許 8、16、24、32、40。一般間距預設 16。在設計規範的間距與字級頁調整。
 
@@ -214,7 +216,7 @@ PageHeader
 作業列：主卡 + 輔卡
 ```
 
-統計小卡使用 `StatCard`。有 `hint` 時，標籤與說明在左，數值在右並垂直置中。未提供 `hint` 時，標籤在上、數值在下。數值使用 `--type-metric`。可套用語意色，數值走對應權杖，卡片本身保持色玻璃。內距由 `--stat-card-padding` 決定，預設 16，只允許 8、16、24、32、40，可在設計規範的卡片頁調整。排列使用 `StatCardGrid`，每列張數由 `--stat-card-columns` 決定，預設 3，可在設計規範的卡片頁調整；超過或畫面變窄時自動換列。不要在總覽頁放長表單。
+統計小卡使用 `StatCard`。有 `hint` 時，標籤與說明在左，數值在右並垂直置中。未提供 `hint` 時，標籤在上、數值在下。數值使用 `--type-metric`。可套用語意色，數值走對應權杖，卡片本身保持色玻璃。上下內距由 `--stat-card-padding-py` 決定，預設 8；左右內距由 `--stat-card-padding-px` 決定，預設 16。兩者只允許 8、16、24、32、40，可在設計規範的卡片頁調整。排列使用 `StatCardGrid`，每列張數由 `--stat-card-columns` 決定，預設 3，可在設計規範的卡片頁調整；超過或畫面變窄時自動換列。不要在總覽頁放長表單。
 
 參考：`DashboardPage`。
 
@@ -238,7 +240,7 @@ LoadingState 或 ErrorState 或列表
 
 | 狀態 | 模組 |
 | --- | --- |
-| 長條提示 | `StatusBanner`，滿版色玻璃，標題與內文可自訂；提示、警告、錯誤、成功、失敗、執行中、待處理、啟用、停用、草稿、取消各自使用對應 `tone` |
+| 長條提示 | `StatusBanner`，放在提示規範。滿版色玻璃，標題與內文可自訂；提示、警告、錯誤、成功、失敗、執行中、待處理、啟用、停用、草稿、取消各自使用對應 `tone`。狀態色在提示頁調適 |
 | 載入中 | `LoadingState`，圖示旋轉，骨架掃光 |
 | 失敗 | `ErrorState` |
 | 成功但無資料 | `EmptyState` |
@@ -285,6 +287,7 @@ PageHeader
 | `/design-spec/cards` | 卡片 |
 | `/design-spec/toggles` | 切換 |
 | `/design-spec/states` | 狀態 |
+| `/design-spec/tooltip` | 提示 |
 | `/design-spec/spacing` | 間距與字級 |
 | `/design-spec/radius` | 圓角 |
 | `/design-spec/glass` | 玻璃 |
@@ -305,7 +308,7 @@ PageHeader
 | `PageHeader` | `pages/shareLogic/PageHeader.tsx` | 每頁標題區 |
 | `ThemeButton` | `features/theme/ThemeButton.tsx` | Header 的「主題」按鈕，開啟右側抽屜 |
 | `ThemeToggle` | `features/theme/ThemeToggle.tsx` | 抽屜內的淺色 / 深色 |
-| `GlassDrawer` | `components/ui/drawer/glass-drawer.tsx` | 可指定方向展開的抽屜，預設由右向左；左側貼齊內容區塊且上緣從 Header 下方開始，上方在 Header 下方；`footer` 可自訂並固定顯示在底部；`footerLeft` / `footerRight` 可分別放入靠左、靠右內容；`footerAlign` 預設靠右；`push` 可推擠頁面內容，預設不推擠；`closeOnOutside` 有遮罩預設 `true`，無遮罩預設 `false`；多個抽屜時最後點擊的在上層；內距走 `--drawer-padding` |
+| `GlassDrawer` | `components/ui/drawer/glass-drawer.tsx` | 可指定方向展開的抽屜，預設由右向左；左側貼齊內容區塊且上緣從 Header 下方開始，上方在 Header 下方；`footer` 可自訂並固定顯示在底部；`footerLeft` / `footerRight` 可分別放入靠左、靠右內容；`footerAlign` 預設靠右；`push` 可推擠頁面內容，預設不推擠；`closeOnOutside` 有遮罩預設 `true`，無遮罩預設 `false`；多個抽屜時最後點擊的在上層；內距走 `--drawer-padding-top`、`--drawer-padding-right`、`--drawer-padding-bottom`、`--drawer-padding-left` |
 | `GlassDialog` | `components/ui/dialog/glass-dialog.tsx` | 置中彈窗；`size` 可為 sm / md / lg / auto 或自訂 px；可設定遮罩、header、footer、內距與九宮格位置；`closeOnOutside` 有遮罩預設 `true`，無遮罩預設 `false`；內容過長時在彈窗內 Y 軸捲動 |
 | `ColorPicker` | `components/ui/color/color-picker.tsx` | 色彩檢視器，含色域、色相與色碼 |
 | `OpacitySlider` | `components/ui/color/opacity-slider.tsx` | 透明度調整桿 |
@@ -324,17 +327,17 @@ PageHeader
 | 模組 | 用途 | 規則 |
 | --- | --- | --- |
 | `GlassSurface` | 殼層大區塊 | `radius={24}`，`tint={0.4}`，殼層與卡片加上 `panel`；深色主題的 `panel` 玻璃較濃 |
-| `GlassCard` | 內容卡片 | 預設圓角 24、內距 24，並使用 `panel` |
-| `StatCard` | 統計小卡 | 有 `hint` 時標籤與說明在左、數值在右並垂直置中；未提供 `hint` 時標籤在上、數值在下；數值用 `text-metric`；可套用 `tone`；內距走 `--stat-card-padding`，預設 16 |
+| `GlassCard` | 內容卡片 | 預設圓角 24、上下與左右內距 16，並使用 `panel` |
+| `StatCard` | 統計小卡 | 有 `hint` 時標籤與說明在左、數值在右並垂直置中；未提供 `hint` 時標籤在上、數值在下；數值用 `text-metric`；可套用 `tone`；上下內距走 `--stat-card-padding-py`，預設 8；左右內距走 `--stat-card-padding-px`，預設 16 |
 | `StatCardGrid` | 統計小卡排列 | 每列張數走 `--stat-card-columns`，預設 3；超過或畫面變窄時自動換列 |
 | `GlassButton` | 按鈕 | 文字按鈕必須 `variant="capsule"`；圖示按鈕用預設 `icon`；尺寸 `sm` / `md` / `lg`，預設 `md`；配色用 `tone`；選中用 `selected`，保持色玻璃並改用 `--*-glass-selected`，可多選；按鈕內文字不換行 |
 | `GlassInput` | 輸入 | 頁面表單優先包在 `TextField`、`NumberField`、`SearchField` |
 | `GlassTextarea` | 備註 | 頁面表單優先包在 `TextAreaField` |
 | `GlassSelect` | 下拉 | 頁面表單優先包在 `SelectField`；可查詢、可複選 |
 | `GlassToggleGroup` | 分段切換 | 選中指示器貼齊內部按鈕；主題切換已封裝，不要重做 |
-| `GlassTable` | 資料表格 | 以 `config` 設定 `data`、`card`、`header`、`content`、`footer`；`card.fieldSelection`、`content.fixedColumn.checkBox`、`content.yScroll.display` 預設 `false`；`content.hideField` 與 `content.fixedColumn.left` / `right` 使用逗號分隔的欄位名稱；`content.edit.mode` 為 `batch` 或 `Single`，`execution` 列出可編輯欄位，支援 `input`、`select`、`date`、`datetime`、`time`；header 左側為 title，可加自定義元件；header 右側為查詢框與複製、CSV、Excel、欄位圖示，查詢框高度與右側圖示列同為 32，寬度 160，有內容時右側顯示清除按鈕，圖示使用切換列樣式。查詢只篩選目前顯示的欄位，不篩選隱藏欄位。Excel 下載 `.xlsx`。欄位圖示在 Excel 右側，點擊後列出欄位與勾選框，勾選為顯示、取消勾選為隱藏。選單最上方固定為全選，勾選後顯示全部欄位，取消勾選後全部不顯示。欄位選單寬度 160，列表列高 32。`card.fieldSelection` 設為 `true` 時在表格上方顯示欄位選擇區塊，以 `GlassButton` 列出所有欄位名稱，被選中的欄位才會顯示，選取狀態與欄位圖示選單同步。區塊 header 右側有恢復、全選、取消。恢復回到預設顯示的欄位，`defaultHidden` 為 `true` 的欄位不會選取；全選顯示全部欄位；取消隱藏全部欄位。欄位建置時可用 `defaultHidden` 設為預設隱藏。拖曳欄位選擇區塊內的按鈕可調整欄位順序，拖曳時預覽排列，放手後才確認換位。footer 左側為資料筆數，中間為相黏式頁碼切換，樣式同 GlassToggleGroup，高度與上一頁、下一頁圖示同為 32，選定頁指示為圓圈，左右留 4 間距，最右側為筆數選單，圓角與頁碼列同為膠囊，數字在下拉符號左側空白處置中。筆數可選 10、20、50、100，預設 10。上一頁與下一頁使用圖示。點擊欄位名稱可循環切換升序、降序與恢復原本順序，排序後回到第一頁。接著點擊其他欄位名稱會依點擊順序加入多欄排序，並以圓形外框顯示排序順序，樣式同選定頁的圓圈。各欄位各自循環，恢復時只移除該欄位的排序。隱藏欄位時會一併移除該欄位的排序。排序圖示始終靠右，名稱在左側剩餘空間置中。長按欄位名稱後可拖曳調整欄位順序。拖曳時以整欄快照跟隨，並預覽排列，放手後才確認換位。`content.fixedColumn.checkBox` 為 `true` 時欄位名稱前顯示固定勾選框，循環點擊依序為固定在左側、固定在右側、取消固定。固定後欄位留在原位置，不變更欄位順序，橫向捲動到邊緣時保持可見。欄位建置時可指定 `pinned` 固定欄位：`true` 或 `start` 固定在左側，`end` 固定在右側，橫向捲動時保持可見。固定欄背景使用與區塊相同的霧化玻璃，透明度走 `--glass-opacity-card`，不另外改色。橫向捲動時後方資料會被霧化，避免干擾查看。也可指定 `hideHeader` 隱藏欄位名稱，欄位資料仍顯示。滑鼠在表格範圍內時，滾輪只捲動表格，不帶動全窗口 Y 軸。`Single` 啟用單筆編輯，最右側固定顯示操作欄；點擊編輯圖示或雙擊該列開始編輯，操作欄改為儲存與刪除圖示，編輯相關圖示的背景使用霧面玻璃；`Ctrl+Enter` 更新，`Esc` 或點擊該列以外取消，點擊編輯時開啟的下拉選單或選擇器，或操作表格 X 軸捲軸不會取消。`batch` 啟用批量編輯，點擊懸浮送出圖示後以彈窗列出變更內容，確認後才更新；懸浮送出圖示聚焦時使用選中色玻璃與聚焦光暈。欄位可用 `edit` 設定編輯方式，`false` 為不可編輯。`content.yScroll.display` 為 `true` 時維持固定高度與上下捲動，顯示列數由 `columns` 設定；`false` 時依目前頁列數展開，不顯示 Y 軸。下拉頁面時，欄位名稱固定在頁面 header 下方，直到目前表格資料結束。表格資料橫向捲動時，欄位名稱會一起移動並保持對齊。表格內 Y 軸在資料右側，X 軸在資料下方，不與資料重疊。表格排版走 `--table-*` 權杖，可在表格規範頁調整，並可輸入任意非負整數。預設區塊內距 24、內圓角 24、列高 40、儲存格左右內距 8、Header 與表格間距 4、表格與 Footer 間距 4、橫向捲軸與資料間距 8、橫向捲軸佔位 16、Header 內元件間距 16、查詢框寬度 160、查詢框與操作列間距 8、操作列高度 32、欄位選單寬度 160、欄位選單列高 32、欄位選單內距 8、欄位選單最大高度 256、欄位選擇與表格間距 16、欄位選擇標題列間距 16、欄位選擇按鈕間距 8、欄位名稱內元件間距 8、固定勾選框尺寸 16、排序順序圓圈尺寸 24、Footer 內元件間距 16、頁碼列間距 8、選定頁左右間距 4、頁碼最小寬度 32、筆數選單寬度 96、筆數選單與單位間距 8、操作欄寬度 88、操作圖示間距 8、批量送出右側距離 16、批量送出底部距離 32、輸入 / 時間 / 日期 / 日期時間編輯最小寬度 96 / 128 / 144 / 224、可見列數 10。內部使用 TanStack Table 處理資料、TanStack Virtual 渲染可見列，表格骨架使用 shadcn `table.tsx` |
-| `GlassDrawer` | 抽屜 | `side` 可為 `left` / `right` / `top` / `bottom`，預設 `right`；左側貼齊內容區塊且上緣從 Header 下方開始；上方在 Header 下方展開收合且寬度同內容區塊；下方寬度同內容區塊；外圈 16、圓角 24；各方向玻璃透明度與遮罩以由右向左為準；內距走 `--drawer-padding`，預設 16，只允許 8、16、24、32、40，上、下、左使用此值，右側維持 8；`footer` 可自訂並固定顯示在底部，內容捲動時仍可見；`footerLeft` / `footerRight` 可分別放入靠左、靠右的元件內容；未指定左右內容時，`footerAlign` 可為 `left` / `right`，預設 `right`；主題抽屜不使用遮罩；`push` 可設定是否推擠頁面內容，預設 `false`，空間不足時改為覆蓋；`closeOnOutside` 可設定點擊抽屜以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；多個抽屜同時展開時，最後點擊的層級較高，被蓋住的抽屜再點觸發按鈕會提到最上層，Escape 或點擊外部只收合最上層 |
-| `GlassDialog` | 彈窗 | `size` 可為 `sm` / `md` / `lg` / `auto` 或自訂 px，預設 `md`；自訂 px 對齊 8 的倍數；`height` 預設 `auto`；`overlay`、`closeOnEscape`、`showClose` 預設 `true`；`closeOnOutside` 可設定點擊彈窗以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；`header` 可自訂；`footer` / `footerLeft` / `footerRight` 可自訂並固定顯示在底部；內容過長時在彈窗內 Y 軸捲動，header 與 footer 固定；`position` 為九宮格，預設 `center`；外圈 16、圓角 24；內距走 `--dialog-padding`，預設 16，只允許 8、16、24、32、40，上、下、左使用此值，右側維持 8；玻璃透明度走 `--glass-opacity-dialog` |
+| `GlassTable` | 資料表格 | 以 `config` 設定 `data`、`card`、`header`、`content`、`footer`；`card.fieldSelection`、`content.fixedColumn.checkBox`、`content.yScroll.display`、`content.wrap` 預設 `false`；`content.wrap` 為 false 時，超過資料最大寬度的文字以省略符號顯示，為 true 時在寬度內換行；`content.hideField` 與 `content.fixedColumn.left` / `right` 使用逗號分隔的欄位名稱；`content.edit.mode` 為 `batch` 或 `Single`，`execution` 列出可編輯欄位，支援 `input`、`select`、`date`、`datetime`、`time`；header 左側為 title，可加自定義元件；header 右側為查詢框與複製、CSV、Excel、欄位圖示，查詢框高度與右側圖示列同為 32，寬度 160，有內容時右側顯示清除按鈕，圖示使用切換列樣式。查詢只篩選目前顯示的欄位，不篩選隱藏欄位。Excel 下載 `.xlsx`。欄位圖示在 Excel 右側，點擊後列出欄位與勾選框，勾選為顯示、取消勾選為隱藏。選單最上方固定為全選，勾選後顯示全部欄位，取消勾選後全部不顯示。欄位選單寬度 160，列表列高 32。`card.fieldSelection` 設為 `true` 時在表格上方顯示欄位選擇區塊，以 `GlassButton` 列出所有欄位名稱，被選中的欄位才會顯示，選取狀態與欄位圖示選單同步。區塊 header 右側有恢復、全選、取消。恢復回到預設顯示的欄位，`defaultHidden` 為 `true` 的欄位不會選取；全選顯示全部欄位；取消隱藏全部欄位。欄位建置時可用 `defaultHidden` 設為預設隱藏。拖曳欄位選擇區塊內的按鈕可調整欄位順序，拖曳時預覽排列，放手後才確認換位。footer 左側為資料筆數，中間為相黏式頁碼切換，樣式同 GlassToggleGroup，高度與上一頁、下一頁圖示同為 32，選定頁指示為圓圈，左右留 4 間距，最右側為筆數選單，圓角與頁碼列同為膠囊，數字在下拉符號左側空白處置中。筆數可選 10、20、50、100，預設 10。上一頁與下一頁使用圖示。點擊欄位名稱可循環切換升序、降序與恢復原本順序，排序後回到第一頁。接著點擊其他欄位名稱會依點擊順序加入多欄排序，並以圓形外框顯示排序順序，樣式同選定頁的圓圈。各欄位各自循環，恢復時只移除該欄位的排序。隱藏欄位時會一併移除該欄位的排序。排序圖示始終靠右，名稱在左側剩餘空間置中。長按欄位名稱後可拖曳調整欄位順序。拖曳時以整欄快照跟隨，並預覽排列，放手後才確認換位。`content.fixedColumn.checkBox` 為 `true` 時欄位名稱前顯示固定勾選框，循環點擊依序為固定在左側、固定在右側、取消固定。固定後欄位留在原位置，不變更欄位順序，橫向捲動到邊緣時保持可見。欄位建置時可指定 `pinned` 固定欄位：`true` 或 `start` 固定在左側，`end` 固定在右側，橫向捲動時保持可見。固定欄背景使用與區塊相同的霧化玻璃，透明度走 `--glass-opacity-card`，不另外改色。橫向捲動時後方資料會被霧化，避免干擾查看。`hideField` 或 `defaultHidden` 隱藏的是整欄，表頭與資料一起不顯示。滑鼠在表格範圍內時，滾輪只捲動表格，不帶動全窗口 Y 軸。`Single` 啟用單筆編輯，最右側固定顯示操作欄；點擊編輯圖示或雙擊該列開始編輯，操作欄改為儲存與刪除圖示，編輯相關圖示的背景使用霧面玻璃；`Ctrl+Enter` 更新，`Esc` 或點擊該列以外取消，點擊編輯時開啟的下拉選單或選擇器，或操作表格 X 軸捲軸不會取消。`batch` 啟用批量編輯，點擊懸浮送出圖示後以彈窗列出變更內容，確認後才更新；懸浮送出圖示聚焦時使用選中色玻璃與聚焦光暈。欄位可用 `edit` 設定編輯方式，`false` 為不可編輯。`content.yScroll.display` 為 `true` 時維持固定高度與上下捲動，顯示列數由 `columns` 設定；`false` 時依目前頁列數展開，不顯示 Y 軸。下拉頁面時，欄位名稱固定在頁面 header 下方，直到目前表格資料結束。表格資料橫向捲動時，欄位名稱會一起移動並保持對齊。表格內 Y 軸在資料右側，X 軸在資料下方，不與資料重疊。表格排版走 `--table-*` 權杖，可在表格規範頁調整，並可輸入任意非負整數。預設區塊內距 24、內圓角 24、列高 40、儲存格左右內距 8、資料最大寬度 256、Header 與表格間距 4、表格與 Footer 間距 4、橫向捲軸與資料間距 8、橫向捲軸佔位 16、Header 內元件間距 16、查詢框寬度 160、查詢框與操作列間距 8、操作列高度 32、欄位選單寬度 160、欄位選單列高 32、欄位選單內距 8、欄位選單最大高度 256、欄位選擇與表格間距 16、欄位選擇標題列間距 16、欄位選擇按鈕間距 8、欄位名稱內元件間距 8、固定勾選框尺寸 16、排序順序圓圈尺寸 24、Footer 內元件間距 16、頁碼列間距 8、選定頁左右間距 4、頁碼最小寬度 32、筆數選單寬度 96、筆數選單與單位間距 8、操作欄寬度 88、操作圖示間距 8、批量送出右側距離 16、批量送出底部距離 32、輸入 / 時間 / 日期 / 日期時間編輯最小寬度 96 / 128 / 144 / 224、可見列數 10。內部使用 TanStack Table 處理資料、TanStack Virtual 渲染可見列，表格骨架使用 shadcn `table.tsx` |
+| `GlassDrawer` | 抽屜 | `side` 可為 `left` / `right` / `top` / `bottom`，預設 `right`；左側貼齊內容區塊且上緣從 Header 下方開始；上方在 Header 下方展開收合且寬度同內容區塊；下方寬度同內容區塊；外圈 16、圓角 24；各方向玻璃透明度與遮罩以由右向左為準；內距分成 `--drawer-padding-top`、`--drawer-padding-right`、`--drawer-padding-bottom`、`--drawer-padding-left`，預設上、下、左 16、右 8，只允許 8、16、24、32、40；`footer` 可自訂並固定顯示在底部，內容捲動時仍可見；`footerLeft` / `footerRight` 可分別放入靠左、靠右的元件內容；未指定左右內容時，`footerAlign` 可為 `left` / `right`，預設 `right`；主題抽屜不使用遮罩；`push` 可設定是否推擠頁面內容，預設 `false`，空間不足時改為覆蓋；`closeOnOutside` 可設定點擊抽屜以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；多個抽屜同時展開時，最後點擊的層級較高，被蓋住的抽屜再點觸發按鈕會提到最上層，Escape 或點擊外部只收合最上層 |
+| `GlassDialog` | 彈窗 | `size` 可為 `sm` / `md` / `lg` / `auto` 或自訂 px，預設 `md`；自訂 px 對齊 8 的倍數；`height` 預設 `auto`；`overlay`、`closeOnEscape`、`showClose` 預設 `true`；`closeOnOutside` 可設定點擊彈窗以外是否收合，有遮罩預設 `true`，無遮罩預設 `false`；`header` 可自訂；`footer` / `footerLeft` / `footerRight` 可自訂並固定顯示在底部；內容過長時在彈窗內 Y 軸捲動，header 與 footer 固定；`position` 為九宮格，預設 `center`；外圈 16、圓角 24；內距分成 `--dialog-padding-top`、`--dialog-padding-right`、`--dialog-padding-bottom`、`--dialog-padding-left`，預設上、下、左 16、右 8，只允許 8、16、24、32、40；玻璃透明度走 `--glass-opacity-dialog` |
 
 `button.tsx`、`input.tsx`、`card.tsx`、`table.tsx` 是 shadcn 底層檔，新畫面不要直接拿來當主視覺。表格畫面使用 `GlassTable`。
 
@@ -351,7 +354,8 @@ PageHeader
 | `DateField` | 日期選擇。格式 YYYY-MM-DD。可單日或區間。區間以 ~ 連接。可直接鍵入。點擊欄位即打開選擇器。未指定值時單日預設當天、區間預設當月。區間點擊開始日期選取開始，點擊結束日期選取結束，點擊輸入框其餘位置時游標在最後。可切換西元 / 民國。選擇器依內容決定寬度。點擊年份可選年份，點擊月份可選月份 |
 | `TimeField` | 時間選擇。格式 HH:mm:ss。可單時間或區間。區間以 ~ 連接。可直接鍵入。點擊欄位即打開選擇器。未指定值時單時間預設當下、區間預設當天 00:00:00 ~ 23:59:59。區間點擊開始時間選取開始，點擊結束時間選取結束，點擊輸入框其餘位置時游標在最後。選擇器依內容決定寬度 |
 | `DateTimeField` | 日期時間選擇。格式 YYYY-MM-DD HH:mm:ss。可單值或區間。區間以 ~ 連接。可直接鍵入。點擊欄位即打開選擇器。未指定值時單值預設當天當下、區間預設當月。區間點擊開始日期時間選取開始，點擊結束日期時間選取結束，點擊輸入框其餘位置時游標在最後。選擇器依內容決定寬度。點擊年份可選年份，點擊月份可選月份 |
-| `StatusBanner` | 滿版長條提示。色玻璃，標題與內文可自訂，各狀態使用對應 `tone` |
+| `GlassTooltip` | 聚焦或滑過後的說明。滑鼠可移入並選取文字。淺色頁面用深色玻璃，深色頁面用淺色玻璃。位置依空間在上下左右調整，預設先試上方與下方。同一時間只顯示一個提示。不要使用瀏覽器原生 `title` |
+| `StatusBanner` | 滿版長條提示，歸在提示規範。色玻璃，標題與內文可自訂，各狀態使用對應 `tone`。狀態色在提示頁調適 |
 | `LoadingState` | 讀取中。說明旁有旋轉圖示，骨架使用掃光動畫 |
 | `ErrorState` | 失敗與重試 |
 | `EmptyState` | 空白列表 |
@@ -438,7 +442,8 @@ PageHeader
 | 殼層模板 | `apps/web/src/components/layout/AppShell.tsx` |
 | 頁首模板 | `apps/web/src/pages/shareLogic/PageHeader.tsx` |
 | 玻璃模組 | `apps/web/src/components/ui/` 各類別資料夾，統一由 `index.tsx` 匯出 |
-| 狀態模組 | `StatusBanner`、`LoadingState`、`ErrorState`、`EmptyState` |
+| 狀態模組 | `LoadingState`、`ErrorState`、`EmptyState` |
+| 提示模組 | `GlassTooltip`、`StatusBanner` |
 | 主題、背景、自訂權杖與導航 | `features/theme/`、`features/nav/` |
 | 抽屜 | `apps/web/src/components/ui/drawer/glass-drawer.tsx` |
 | 彈窗 | `apps/web/src/components/ui/dialog/glass-dialog.tsx` |

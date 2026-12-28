@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 
 export function TableBatchSubmit({ count, onClick }: { count: number; onClick: () => void }) {
   const [focused, setFocused] = useState(false);
@@ -15,9 +16,9 @@ export function TableBatchSubmit({ count, onClick }: { count: number; onClick: (
         className="pointer-events-auto absolute rounded-full shadow-[0_8px_24px_rgb(20_28_40_/_0.16)]"
         style={{ right: "var(--table-batch-right)", bottom: "var(--table-batch-bottom)" }}
       >
+        <GlassTooltip content="送出">
         <GlassButton
           aria-label="送出"
-          title="送出"
           tone={active ? "update" : undefined}
           selected={active || undefined}
           aria-pressed={undefined}
@@ -36,6 +37,7 @@ export function TableBatchSubmit({ count, onClick }: { count: number; onClick: (
         >
           <Send className="size-4 text-[var(--update)]" />
         </GlassButton>
+        </GlassTooltip>
         {count > 0 ? (
           <span
             aria-hidden

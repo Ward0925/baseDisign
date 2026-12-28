@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { GlassSurface } from "@/components/ui/glass";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import { cn } from "@/shareLogic/utils";
 
 type TableHeaderActionProps = {
@@ -10,16 +11,18 @@ type TableHeaderActionProps = {
 
 export function TableHeaderAction({ label, onClick, children }: TableHeaderActionProps) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      className={cn(
-        "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground",
-      )}
-      onClick={onClick}
-    >
-      {children}
-    </button>
+    <GlassTooltip content={label}>
+      <button
+        type="button"
+        aria-label={label}
+        className={cn(
+          "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground",
+        )}
+        onClick={onClick}
+      >
+        {children}
+      </button>
+    </GlassTooltip>
   );
 }
 

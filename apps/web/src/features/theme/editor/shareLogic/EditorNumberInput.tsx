@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GlassInput } from "@/components/ui";
+import { GlassInput, GlassTooltip } from "@/components/ui";
 
 export function EditorNumberInput({
   id,
@@ -35,7 +35,10 @@ export function EditorNumberInput({
     setDraft(null);
   };
 
+  const hint = options ? `可用值：${options.join("、")}` : undefined;
+
   return (
+    <GlassTooltip block content={hint}>
     <GlassInput
       id={id}
       size="sm"
@@ -45,7 +48,6 @@ export function EditorNumberInput({
       max={max}
       step={step}
       value={shown}
-      title={options ? `可用值：${options.join("、")}` : undefined}
       trailing={unit ? <span className="text-base leading-6 text-muted-foreground">{unit}</span> : undefined}
       onChange={(event) => {
         const next = event.target.value;
@@ -66,5 +68,6 @@ export function EditorNumberInput({
         }
       }}
     />
+    </GlassTooltip>
   );
 }

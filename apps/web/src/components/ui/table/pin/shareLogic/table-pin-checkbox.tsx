@@ -1,4 +1,5 @@
 import { ArrowLeftToLine, ArrowRightToLine } from "lucide-react";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import {
   nextGlassTablePin,
   type GlassTablePinSide,
@@ -19,11 +20,11 @@ const STATE_LABEL = {
 export function TablePinCheckbox({ label, side, onChange }: TablePinCheckboxProps) {
   const state = side || "none";
   return (
+    <GlassTooltip content={STATE_LABEL[state]}>
     <button
       type="button"
       data-table-pin-toggle={state}
       aria-label={`固定${label}：${STATE_LABEL[state]}`}
-      title={STATE_LABEL[state]}
       className="flex shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-foreground outline-none focus-visible:brightness-110"
       style={{
         width: "var(--table-pin-size)",
@@ -39,5 +40,6 @@ export function TablePinCheckbox({ label, side, onChange }: TablePinCheckboxProp
       {side === "start" ? <ArrowLeftToLine aria-hidden className="size-4" /> : null}
       {side === "end" ? <ArrowRightToLine aria-hidden className="size-4" /> : null}
     </button>
+    </GlassTooltip>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import {
   MONTH_LABELS,
   QUICK_SELECTS,
@@ -145,9 +146,11 @@ export function DatePickerPanel({
       </div>
       <div className="grid w-max shrink-0 gap-2">
         <div className="flex items-center justify-between gap-2">
+          <GlassTooltip content={navLabel(panel, "prev")}>
           <GlassButton size="sm" aria-label={navLabel(panel, "prev")} onClick={() => shiftView(-1)}>
             <ChevronLeft className="size-4" />
           </GlassButton>
+          </GlassTooltip>
           {panel === "day" ? (
             <div className="flex items-center gap-2">
               <button
@@ -179,9 +182,11 @@ export function DatePickerPanel({
           ) : (
             <p className="text-base leading-6 font-semibold">{headerTitle}</p>
           )}
+          <GlassTooltip content={navLabel(panel, "next")}>
           <GlassButton size="sm" aria-label={navLabel(panel, "next")} onClick={() => shiftView(1)}>
             <ChevronRight className="size-4" />
           </GlassButton>
+          </GlassTooltip>
         </div>
         {panel === "year" ? (
           <div className="grid min-h-[var(--time-panel-size)] min-w-[var(--time-panel-size)] grid-cols-3 content-start gap-2">

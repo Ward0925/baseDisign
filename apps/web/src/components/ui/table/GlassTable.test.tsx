@@ -15,6 +15,21 @@ const rows: Row[] = Array.from({ length: 12 }, (_, index) => ({
 }));
 
 describe("GlassTable", () => {
+  it("caps data cells at the table cell max width", () => {
+    render(
+      <GlassTable
+        title="資料列表"
+        columns={[{ id: "path", header: "路徑", text: (row) => row.name }]}
+        rows={[{ id: "1", name: "/ops/records/very/long/path" }]}
+        rowKey={(row) => row.id}
+      />,
+    );
+
+    const text = screen.getByText("/ops/records/very/long/path");
+    expect(text.closest("td")).toHaveAttribute("style", expect.stringContaining("max-width: var(--table-cell-max-width)"));
+    expect(text).toHaveAttribute("style", expect.stringContaining("max-width: var(--table-cell-max-width)"));
+  });
+
   it("renders header, search, export actions, count, and pagination", () => {
     render(
       <GlassTable
@@ -465,12 +480,12 @@ describe("GlassTable", () => {
     expect(screen.getByRole("button", { name: "名稱" })).toHaveTextContent(/^名稱$/);
   });
 
-  it("pins specified columns and hides specified column names", () => {
+  it("pins specified columns and keeps their header names", () => {
     type PinRow = Row & { status: string; path: string };
     const pinColumns: GlassTableColumn<PinRow>[] = [
       { id: "status", header: "狀態", text: (row) => row.status },
       { id: "name", header: "名稱", text: (row) => row.name, pinned: true },
-      { id: "path", header: "路徑", text: (row) => row.path, pinned: "end", hideHeader: true },
+      { id: "path", header: "路徑", text: (row) => row.path, pinned: "end" },
     ];
     const pinRows: PinRow[] = [
       { id: "1", name: "資料 1", status: "啟用", path: "/ops/1" },
@@ -495,11 +510,7 @@ describe("GlassTable", () => {
     expect(nameCell?.style.background).toBe("rgba(0, 0, 0, 0)");
     expect(nameHeader.querySelector("[data-table-pin-frost]")).not.toBeNull();
     expect(nameCell?.querySelector("[data-table-pin-frost]")).not.toBeNull();
-    expect(screen.getByRole("columnheader", { name: "路徑" })).toHaveAttribute(
-      "aria-label",
-      "路徑",
-    );
-    expect(screen.getByRole("button", { name: "路徑" })).not.toHaveTextContent("路徑");
+    expect(screen.getByRole("columnheader", { name: "路徑" })).toHaveTextContent("路徑");
     expect(screen.getByText("/ops/1")).toBeInTheDocument();
   });
 
@@ -540,7 +551,7 @@ describe("GlassTable", () => {
     const user = userEvent.setup();
     const selectorColumns: GlassTableColumn<Row>[] = [
       ...columns,
-      { id: "code", header: "代碼", text: (row) => `C${row.id}`, hideHeader: true },
+      { id: "code", header: "代碼", text: (row) => `C${row.id}` },
     ];
     const { rerender } = render(
       <GlassTable title="資料列表" columns={selectorColumns} rows={rows} rowKey={(row) => row.id} />,

@@ -105,7 +105,7 @@ export function PickerPopover({ open, anchorRef, onClose, children }: PickerPopo
         radius={24}
         panel
         opacityVar="--glass-opacity-card"
-        contentClassName="p-[var(--time-padding)]"
+        contentClassName="px-[var(--time-padding-px)] py-[var(--time-padding-py)]"
       >
         {children}
       </GlassSurface>

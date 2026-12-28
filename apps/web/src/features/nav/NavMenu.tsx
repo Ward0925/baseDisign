@@ -165,7 +165,6 @@ function CollapsedItem({ node, pathname }: { node: NavNode; pathname: string }) 
         <NavLink
           to={node.path}
           end={node.path === "/"}
-          title={node.label}
           aria-label={node.label}
           className={({ isActive }) =>
             cn(
@@ -182,7 +181,6 @@ function CollapsedItem({ node, pathname }: { node: NavNode; pathname: string }) 
       ) : (
         <button
           type="button"
-          title={node.label}
           aria-label={node.label}
           aria-expanded={flyout.open}
           aria-haspopup="menu"
@@ -281,7 +279,6 @@ function PageLink({
     <NavLink
       to={node.path}
       end={node.path === "/"}
-      title={node.label}
       className={({ isActive }) =>
         cn(
           "nav-item flex min-h-12 items-center gap-2 rounded-2xl px-4 py-2 text-base leading-6 transition-colors",
@@ -316,7 +313,6 @@ function GroupButton({
     <button
       type="button"
       aria-expanded={open}
-      title={group.label}
       className={cn(
         "nav-item flex min-h-12 items-center gap-2 rounded-2xl px-4 py-2 text-left text-base leading-6 transition-colors",
         depth === 1 ? "ml-4" : null,

@@ -30,7 +30,7 @@ export function RadiusPreview() {
             radius={24}
             panel
             className="min-h-32"
-            contentClassName="grid min-h-32 place-items-center p-6"
+            contentClassName="grid min-h-32 place-items-center px-[var(--space-card-px)] py-[var(--space-card-py)]"
           >
             <p className="text-base leading-6">較小區塊</p>
           </GlassSurface>
@@ -39,7 +39,7 @@ export function RadiusPreview() {
             radius={24}
             panel
             className="min-h-48"
-            contentClassName="grid min-h-48 place-items-center p-6"
+            contentClassName="grid min-h-48 place-items-center px-[var(--space-card-px)] py-[var(--space-card-py)]"
           >
             <p className="text-base leading-6">較大區塊</p>
           </GlassSurface>

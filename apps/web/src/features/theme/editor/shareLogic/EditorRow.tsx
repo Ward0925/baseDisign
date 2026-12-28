@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { RotateCcw } from "lucide-react";
-import { GlassButton } from "@/components/ui";
+import { GlassButton, GlassTooltip } from "@/components/ui";
 import { useTokens } from "../../TokenProvider";
 
 export type EditorRowProps = {
@@ -21,19 +21,22 @@ export function EditorRow({
   const Label = htmlFor ? "label" : "span";
   return (
     <div className="grid min-h-8 min-w-0 grid-cols-[minmax(0,1fr)_8rem_auto] items-center gap-2">
-      <Label htmlFor={htmlFor} title={tokenKey} className="min-w-0 text-base leading-6">
-        {label}
-      </Label>
+      <GlassTooltip block content={tokenKey}>
+        <Label htmlFor={htmlFor} className="min-w-0 text-base leading-6">
+          {label}
+        </Label>
+      </GlassTooltip>
       <div className="min-w-0">{children}</div>
+      <GlassTooltip content={`還原${label}`}>
       <GlassButton
         size="sm"
         aria-label={`還原${label}`}
-        title={`還原${label}`}
         disabled={!isModified(tokenKey)}
         onClick={() => resetToken(tokenKey)}
       >
         <RotateCcw className="size-4" />
       </GlassButton>
+      </GlassTooltip>
     </div>
   );
 }

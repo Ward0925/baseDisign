@@ -1,12 +1,10 @@
+import { readCssNumber } from "@/components/ui/shareLogic/css-token";
+
 const PANEL_MIN = 8;
 const PANEL_MAX = 24;
 
 function readRadiusToken(key: string, fallback: number): number {
-  if (typeof document === "undefined") return fallback;
-  const value = Number.parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue(key).trim(),
-  );
-  return Number.isNaN(value) ? fallback : value;
+  return readCssNumber(key, fallback);
 }
 
 export function snapRadius(value: number): number {

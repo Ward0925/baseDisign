@@ -35,6 +35,7 @@ export function GlassTableView<T extends object>({
   showRecordCount = true,
   showPageSwitch = true,
   showPageSize = true,
+  wrap = false,
 }: GlassTableViewProps<T>) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [query, setQuery] = useState("");
@@ -75,7 +76,7 @@ export function GlassTableView<T extends object>({
           {...columnState.selectorDrag}
         />
       ) : null}
-      <GlassCard className="min-w-0" contentClassName="p-[var(--table-card-padding)]">
+      <GlassCard className="min-w-0" contentClassName="px-[var(--table-card-padding-px)] py-[var(--table-card-padding-py)]">
         <TableToolbar
           title={title}
           extra={headerExtra}
@@ -104,6 +105,7 @@ export function GlassTableView<T extends object>({
             showActions,
             editable,
             batchEditable,
+            wrap,
           }}
         />
         {batchEditable ? (

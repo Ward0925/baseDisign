@@ -1,6 +1,7 @@
 import { useState, type InputHTMLAttributes } from "react";
 import { Minus, Plus } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import { GlassInput } from "./glass-input";
 import { FieldFrame, formFieldId, type FormFieldChrome } from "@/components/ui/shareLogic/FormField";
 
@@ -81,6 +82,7 @@ export function NumberField({
         trailing={
           stepper ? (
             <span className="flex items-center gap-2">
+              <GlassTooltip content="減少">
               <GlassButton
                 size="sm"
                 aria-label="減少"
@@ -89,6 +91,8 @@ export function NumberField({
               >
                 <Minus className="size-4" />
               </GlassButton>
+              </GlassTooltip>
+              <GlassTooltip content="增加">
               <GlassButton
                 size="sm"
                 aria-label="增加"
@@ -97,6 +101,7 @@ export function NumberField({
               >
                 <Plus className="size-4" />
               </GlassButton>
+              </GlassTooltip>
             </span>
           ) : undefined
         }

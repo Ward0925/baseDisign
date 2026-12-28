@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import { GlassCardFooter } from "@/components/ui/card";
 import { GlassSelect } from "@/components/ui/form";
 import { GlassToggleGroup, GlassToggleItem } from "@/components/ui/toggle";
@@ -42,6 +43,7 @@ export function TableFooter<T extends object>({
         <div className="ml-auto flex flex-wrap items-center" style={{ gap: metrics.footerInnerGap }}>
           {showPageSwitch ? (
             <div className="flex items-center" style={{ gap: metrics.pageGap }}>
+              <GlassTooltip content="上一頁">
               <GlassButton
                 size="sm"
                 aria-label="上一頁"
@@ -50,6 +52,7 @@ export function TableFooter<T extends object>({
               >
                 <ChevronLeft className="size-4" />
               </GlassButton>
+              </GlassTooltip>
               <GlassToggleGroup
                 compact
                 aria-label="頁碼"
@@ -85,6 +88,7 @@ export function TableFooter<T extends object>({
                   ),
                 )}
               </GlassToggleGroup>
+              <GlassTooltip content="下一頁">
               <GlassButton
                 size="sm"
                 aria-label="下一頁"
@@ -93,6 +97,7 @@ export function TableFooter<T extends object>({
               >
                 <ChevronRight className="size-4" />
               </GlassButton>
+              </GlassTooltip>
             </div>
           ) : null}
           {showPageSize ? (

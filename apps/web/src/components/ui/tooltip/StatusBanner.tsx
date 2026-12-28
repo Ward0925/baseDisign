@@ -67,7 +67,7 @@ export function StatusBanner({ tone, title, children, action, className }: Statu
       opacityVar="--glass-opacity-card"
       role={alert ? "alert" : "status"}
       className={cn("w-full", className)}
-      contentClassName="flex w-full items-center gap-[var(--state-gap)] p-[var(--state-padding)]"
+      contentClassName="flex w-full items-center gap-[var(--state-gap)] px-[var(--state-padding-px)] py-[var(--state-padding-py)]"
     >
       <span
         aria-hidden

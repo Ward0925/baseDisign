@@ -50,6 +50,7 @@ export function useTableConfig<T extends object>({
     showPinToggle: content?.fixedColumn?.checkBox ?? false,
     showYAxis: content?.yScroll?.display ?? false,
     viewportRowCount: content?.yScroll?.columns,
+    wrap: content?.wrap ?? false,
     editable: editMode === "Single" || editMode === "single",
     batchEditable: editMode === "batch",
     defaultPageSize,

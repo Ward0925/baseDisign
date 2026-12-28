@@ -1,6 +1,7 @@
 import { useId, useState, type KeyboardEvent } from "react";
 import { Search, X } from "lucide-react";
 import { GlassButton } from "@/components/ui/button";
+import { GlassTooltip } from "@/components/ui/tooltip";
 import { GlassInput } from "./glass-input";
 import { FieldFrame, formFieldId } from "@/components/ui/shareLogic/FormField";
 import type { FormFieldSpan } from "@/components/ui/shareLogic/form-columns";
@@ -85,6 +86,7 @@ export function SearchField({
         icon={<Search className="size-4" />}
         trailing={
           current ? (
+            <GlassTooltip content="清除">
             <button
               type="button"
               aria-label="清除"
@@ -94,6 +96,7 @@ export function SearchField({
             >
               <X className="size-4" />
             </button>
+            </GlassTooltip>
           ) : null
         }
         placeholder={placeholder}

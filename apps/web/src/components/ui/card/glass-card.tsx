@@ -24,7 +24,7 @@ export function GlassCard({
       panel
       opacityVar="--glass-opacity-card"
       className={cn("text-foreground", className)}
-      contentClassName={contentClassName ?? "p-[var(--card-padding)]"}
+      contentClassName={contentClassName ?? "px-[var(--card-padding-px)] py-[var(--card-padding-py)]"}
       {...props}
     >
       {children}

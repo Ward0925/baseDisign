@@ -1,7 +1,7 @@
 "use client";
 
 import { type ComponentProps, type ReactNode, useRef } from "react";
-import { GlassSurface, type GlassSurfaceHandle, useGlassDark, useGlassTick } from "@/components/ui/glass";
+import { GlassSurface, type GlassSurfaceHandle, useGlassDark } from "@/components/ui/glass";
 import { Track, glide, easeGel, easeSoft, PRESS, RELEASE } from "./shareLogic/glass-motion";
 import { cn } from "@/shareLogic/utils";
 
@@ -81,7 +81,6 @@ export function GlassButton({
   const isIcon = variant === "icon";
   const sizeClass = SIZE_CLASS[size];
   const dark = useGlassDark();
-  useGlassTick();
   const toneColor = tone ? `var(--${tone})` : "var(--primary)";
   const idleColor = tone ? toneColor : undefined;
   const selectedGlass = tone

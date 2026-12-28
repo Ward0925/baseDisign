@@ -23,6 +23,7 @@ import {
   STAT_CARD_COLUMN_FIELDS,
   STAT_CARD_PADDING_FIELDS,
   STATE_LAYOUT_FIELDS,
+  TOOLTIP_LAYOUT_FIELDS,
   TABLE_SPACE_FIELDS,
   TABLE_VIEWPORT_FIELDS,
   TIME_LAYOUT_FIELDS,
@@ -94,11 +95,11 @@ const SPEC_EDITORS: Record<string, ThemeEditorProps> = {
     opacityFields: opacity("--glass-opacity-toggle"),
     layoutFields: TOGGLE_LAYOUT_FIELDS,
   },
-  "design-states": {
-    title: "狀態調適",
-    description: "調整回饋與流程狀態色，以及狀態區塊內距與間距。",
+  "design-tooltip": {
+    title: "提示調適",
+    description: "調整聚焦提示的內距、間距、最大寬度，以及長條提示的狀態色、內距與間距。",
     colorFields: BUTTON_COLOR_FIELDS.filter((field) => STATE_COLORS.includes(field.key)),
-    layoutFields: STATE_LAYOUT_FIELDS,
+    layoutFields: [...TOOLTIP_LAYOUT_FIELDS, ...STATE_LAYOUT_FIELDS],
   },
   "design-spacing": {
     title: "間距與字級調適",

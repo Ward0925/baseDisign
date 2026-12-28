@@ -109,7 +109,8 @@ export const SPACE_SIZE_OPTIONS = [8, 16, 24, 32, 40] as const;
 export const SPACE_SIZE_FIELDS = [
   { key: "--space-min", label: "最小間距", fallback: 8 },
   { key: "--space", label: "一般間距", fallback: 16 },
-  { key: "--space-card", label: "區塊內距", fallback: 24 },
+  { key: "--space-card-py", label: "區塊上下內距", fallback: 24 },
+  { key: "--space-card-px", label: "區塊左右內距", fallback: 24 },
 ] as const;
 
 export const RADIUS_SIZE_OPTIONS = [8, 16, 24, 32, 40] as const;
@@ -131,15 +132,22 @@ export const FORM_COLUMN_FIELDS = [
 ] as const;
 
 export const STAT_CARD_PADDING_FIELDS = [
-  { key: "--stat-card-padding", label: "小卡內距", fallback: 16 },
+  { key: "--stat-card-padding-py", label: "小卡上下內距", fallback: 8 },
+  { key: "--stat-card-padding-px", label: "小卡左右內距", fallback: 16 },
 ] as const;
 
 export const DRAWER_PADDING_FIELDS = [
-  { key: "--drawer-padding", label: "抽屜內距", fallback: 16 },
+  { key: "--drawer-padding-top", label: "抽屜上內距", fallback: 16 },
+  { key: "--drawer-padding-right", label: "抽屜右內距", fallback: 8 },
+  { key: "--drawer-padding-bottom", label: "抽屜下內距", fallback: 16 },
+  { key: "--drawer-padding-left", label: "抽屜左內距", fallback: 16 },
 ] as const;
 
 export const DIALOG_PADDING_FIELDS = [
-  { key: "--dialog-padding", label: "彈窗內距", fallback: 16 },
+  { key: "--dialog-padding-top", label: "彈窗上內距", fallback: 16 },
+  { key: "--dialog-padding-right", label: "彈窗右內距", fallback: 8 },
+  { key: "--dialog-padding-bottom", label: "彈窗下內距", fallback: 16 },
+  { key: "--dialog-padding-left", label: "彈窗左內距", fallback: 16 },
 ] as const;
 
 export const BUTTON_LAYOUT_FIELDS = [
@@ -171,15 +179,17 @@ export const FORM_LAYOUT_FIELDS = [
 ] as const;
 
 export const CARD_LAYOUT_FIELDS = [
-  { key: "--card-padding", label: "卡片內距", fallback: 24 },
+  { key: "--card-padding-py", label: "卡片上下內距", fallback: 16 },
+  { key: "--card-padding-px", label: "卡片左右內距", fallback: 16 },
   { key: "--card-header-gap", label: "標題間距", fallback: 8 },
   { key: "--card-header-margin", label: "標題與內容間距", fallback: 16 },
-  { key: "--stat-card-gap", label: "統計小卡間距", fallback: 16 },
+  { key: "--stat-card-gap", label: "統計小卡間距", fallback: 8 },
   { key: "--stat-card-min-width", label: "統計小卡最小寬度", fallback: 192 },
 ] as const;
 
 export const TOGGLE_LAYOUT_FIELDS = [
-  { key: "--toggle-padding", label: "切換內距", fallback: 8 },
+  { key: "--toggle-padding-py", label: "切換上下內距", fallback: 8 },
+  { key: "--toggle-padding-px", label: "切換左右內距", fallback: 8 },
   { key: "--toggle-item-height", label: "選項高度", fallback: 24 },
   { key: "--toggle-item-px", label: "選項左右內距", fallback: 8 },
   { key: "--toggle-gap", label: "選項間距", fallback: 8 },
@@ -188,8 +198,16 @@ export const TOGGLE_LAYOUT_FIELDS = [
 ] as const;
 
 export const STATE_LAYOUT_FIELDS = [
-  { key: "--state-padding", label: "狀態區塊內距", fallback: 16 },
-  { key: "--state-gap", label: "狀態區塊間距", fallback: 16 },
+  { key: "--state-padding-py", label: "長條提示上下內距", fallback: 8 },
+  { key: "--state-padding-px", label: "長條提示左右內距", fallback: 16 },
+  { key: "--state-gap", label: "長條提示間距", fallback: 16 },
+] as const;
+
+export const TOOLTIP_LAYOUT_FIELDS = [
+  { key: "--tooltip-padding-py", label: "提示上下內距", fallback: 8 },
+  { key: "--tooltip-padding-px", label: "提示左右內距", fallback: 16 },
+  { key: "--tooltip-offset", label: "提示間距", fallback: 8 },
+  { key: "--tooltip-max-width", label: "提示最大寬度", fallback: 256 },
 ] as const;
 
 export const SHELL_LAYOUT_FIELDS = [
@@ -238,7 +256,8 @@ export const DIALOG_LAYOUT_FIELDS = [
 export const TIME_LAYOUT_FIELDS = [
   { key: "--time-cell-size", label: "日期格尺寸", fallback: 32 },
   { key: "--time-panel-size", label: "日期面板尺寸", fallback: 272 },
-  { key: "--time-padding", label: "選擇器內距", fallback: 16 },
+  { key: "--time-padding-py", label: "選擇器上下內距", fallback: 16 },
+  { key: "--time-padding-px", label: "選擇器左右內距", fallback: 16 },
   { key: "--time-gap", label: "選擇器間距", fallback: 16 },
   { key: "--time-quick-min-width", label: "快速選擇最小寬度", fallback: 64 },
   { key: "--time-panel-width", label: "時間面板寬度", fallback: 320 },
@@ -250,6 +269,7 @@ export const LAYOUT_SIZE_FIELDS = [
   ...CARD_LAYOUT_FIELDS,
   ...TOGGLE_LAYOUT_FIELDS,
   ...STATE_LAYOUT_FIELDS,
+  ...TOOLTIP_LAYOUT_FIELDS,
   ...SHELL_LAYOUT_FIELDS,
   ...GLASS_LAYOUT_FIELDS,
   ...SCROLL_LAYOUT_FIELDS,
@@ -259,10 +279,12 @@ export const LAYOUT_SIZE_FIELDS = [
 ] as const;
 
 export const TABLE_SPACE_FIELDS = [
-  { key: "--table-card-padding", label: "表格區塊內距", fallback: 24 },
+  { key: "--table-card-padding-py", label: "表格區塊上下內距", fallback: 24 },
+  { key: "--table-card-padding-px", label: "表格區塊左右內距", fallback: 24 },
   { key: "--table-radius", label: "表格內圓角", fallback: 24 },
   { key: "--table-row-height", label: "列高", fallback: 40 },
   { key: "--table-cell-px", label: "儲存格左右內距", fallback: 8 },
+  { key: "--table-cell-max-width", label: "資料最大寬度", fallback: 256 },
   { key: "--table-header-gap", label: "Header 與表格間距", fallback: 4 },
   { key: "--table-footer-gap", label: "表格與 Footer 間距", fallback: 4 },
   { key: "--table-scroll-gap", label: "橫向捲軸與資料間距", fallback: 8 },
@@ -273,7 +295,8 @@ export const TABLE_SPACE_FIELDS = [
   { key: "--table-control-height", label: "操作列高度", fallback: 32 },
   { key: "--table-column-menu-width", label: "欄位選單寬度", fallback: 160 },
   { key: "--table-column-menu-row-height", label: "欄位選單列高", fallback: 32 },
-  { key: "--table-column-menu-padding", label: "欄位選單內距", fallback: 8 },
+  { key: "--table-column-menu-padding-py", label: "欄位選單上下內距", fallback: 8 },
+  { key: "--table-column-menu-padding-px", label: "欄位選單左右內距", fallback: 8 },
   { key: "--table-column-menu-max-height", label: "欄位選單最大高度", fallback: 256 },
   { key: "--table-selector-gap", label: "欄位選擇與表格間距", fallback: 16 },
   { key: "--table-selector-header-gap", label: "欄位選擇標題列間距", fallback: 16 },
